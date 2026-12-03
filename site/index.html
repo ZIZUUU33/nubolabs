@@ -87,6 +87,7 @@ footer .big b.sp{width:.28em}
 body{overflow-x:hidden}
 .modal{position:fixed;inset:0;z-index:30;background:var(--veil);backdrop-filter:blur(8px);display:none;justify-content:center;align-items:flex-start;padding:110px 16px 16px}
 .modal.open{display:flex;animation:fade .25s ease}.modal>div{width:min(460px,100%);border-radius:18px;background:var(--sheet);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;animation:pop .4s cubic-bezier(.2,.9,.3,1.1)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}.seg button{all:unset;cursor:pointer;flex:1;text-align:center;height:34px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:7px;transition:background .25s,color .25s}.seg button.on{background:var(--btn);color:var(--btnInk)}
 .modal p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}.modal p b{color:var(--ink)}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
 .glow{position:fixed;inset:-30% -10% auto;height:80%;pointer-events:none;z-index:0;background:radial-gradient(40% 50% at 30% 40%,rgba(255,255,255,.05),transparent 70%);will-change:transform}
@@ -143,7 +144,7 @@ body{overflow-x:hidden}
       <div class="ph"><img src="assets/icons/cloud.png" alt=""><div><div class="n">Nubo Cloud</div><div class="mono">AE · Premiere Pro · 1.7</div></div><span class="chip">Free</span></div>
       <p class="desc">Your sounds, videos, images and presets in one panel. Preview, trim, drop into your comp. Paste a link, it lands in your library.</p>
       <div class="shot"><img src="assets/card-cloud.png" alt="Nubo Cloud" loading="lazy"></div>
-      <div class="row"><a class="btn" href="#hub">Get it with Nubo Hub</a><a class="btn ghost" href="telechargements/NuboCloud_AfterEffects.zip">.zip only</a></div>
+      <div class="row"><button class="btn" data-get="cloud">Get Nubo Cloud</button></div>
     </article>
   </div>
 
@@ -153,9 +154,9 @@ body{overflow-x:hidden}
     <div class="list rv">
       <div class="li"><img src="assets/hub-logo.png" alt=""><div class="t"><b>Nubo Hub</b><span>Installs and updates all the tools below.</span><em>Windows app · Free</em></div><a class="btn" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar">Download</a></div>
       <div class="li"><img src="assets/icons/n4k.png" alt=""><div class="t"><b>Nubo 4K</b><span>Videos in real 4K from a link, plus an AI vocal remover.</span><em>Windows app · €6.99 once</em></div><a class="btn ghost" href="https://buy.stripe.com/test_fZu8wOeKh2U88Kx6cSabK00" target="_blank" rel="noopener">Buy</a></div>
-      <div class="li"><img src="assets/icons/cloud.png" alt=""><div class="t"><b>Nubo Cloud</b><span>Your sounds and videos, right inside your timeline.</span><em>After Effects &amp; Premiere Pro · Free</em></div><a class="btn ghost" href="#hub">Get</a></div>
-      <div class="li"><img src="assets/icons/kit.png" alt=""><div class="t"><b>Nubo Kit</b><span>Easing, anchor, align and 20 tools in one click.</span><em>After Effects · Free</em></div><a class="btn ghost" href="#hub">Get</a></div>
-      <div class="li"><img src="assets/icons/rig.png" alt=""><div class="t"><b>Nubo Rig</b><span>Rig a character, loop it, add depth.</span><em>After Effects · Free · Beta</em></div><a class="btn ghost" href="#hub">Get</a></div>
+      <div class="li"><img src="assets/icons/cloud.png" alt=""><div class="t"><b>Nubo Cloud</b><span>Your sounds and videos, right inside your timeline.</span><em>After Effects &amp; Premiere Pro · Free</em></div><button class="btn ghost" data-get="cloud">Get</button></div>
+      <div class="li"><img src="assets/icons/kit.png" alt=""><div class="t"><b>Nubo Kit</b><span>Easing, anchor, align and 20 tools in one click.</span><em>After Effects · Free</em></div><button class="btn ghost" data-get="kit">Get</button></div>
+      <div class="li"><img src="assets/icons/rig.png" alt=""><div class="t"><b>Nubo Rig</b><span>Rig a character, loop it, add depth.</span><em>After Effects · Free · Beta</em></div><button class="btn ghost" data-get="rig">Get</button></div>
     </div>
     <p class="rv" style="margin:14px 4px 0;font-size:13px;color:var(--mute)">Free plugins install in one click with Nubo Hub. Prefer a .zip? <a href="install.html" style="color:var(--ink);text-decoration:underline">See Install</a>.</p>
   </section>
@@ -188,6 +189,17 @@ body{overflow-x:hidden}
 </footer>
 </div>
 
+<div class="modal" id="get"><div>
+  <div style="display:flex;align-items:center;gap:12px"><img id="gIcon" src="" alt="" style="width:40px;height:40px;border-radius:10px"><b class="disp" id="gTitle" style="flex:1;font-size:20px"></b><button data-close style="all:unset;cursor:pointer;color:var(--mute);font-size:22px" aria-label="Close">×</button></div>
+  <div class="seg" id="gOs"><button data-os="win" class="on"><svg class="win"><use href="#win"/></svg>Windows</button><button data-os="mac">macOS</button></div>
+  <div id="gWin">
+    <div class="seg" id="gApp" style="margin-bottom:12px"></div>
+    <a class="btn" id="gHub" style="width:100%" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar"><svg class="win"><use href="#win"/></svg>Install with Nubo Hub</a>
+    <p style="margin-top:8px">Recommended: one click to install, automatic updates.</p>
+    <p id="gZipP" style="margin-top:10px">Prefer a .zip? <a id="gZip" href="#" style="color:var(--ink);text-decoration:underline">Download it</a>, then follow <a href="install.html" style="color:var(--ink);text-decoration:underline">Install</a>.</p>
+  </div>
+  <div id="gMac" hidden><p><b>macOS is coming soon.</b> Want to know when it’s out? <a href="mailto:nubolabs.fr@gmail.com?subject=Nubo%20Labs%20for%20macOS" style="color:var(--ink);text-decoration:underline">Tell us</a> and we’ll write to you.</p></div>
+</div></div>
 <div class="modal" id="legal"><div>
   <div style="display:flex;align-items:center"><b class="disp" style="flex:1;font-size:20px">Legal</b><button id="legalX" style="all:unset;cursor:pointer;color:var(--mute);font-size:20px" aria-label="Close">×</button></div>
   <p><b>Publisher</b>: Nubo Labs, by bryvn.vfx. Contact: nubolabs.fr@gmail.com</p>
@@ -215,6 +227,23 @@ body{overflow-x:hidden}
   const th = document.getElementById('theme');
   try { if (localStorage.getItem('nubo-theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   th.onclick = () => { const l = document.documentElement.classList.toggle('light'); try { localStorage.setItem('nubo-theme', l ? 'light' : 'dark'); } catch (e) {} };
+
+  // "Get": choose Windows / macOS, then the program; Nubo Hub first, the .zip as a fallback
+  const G = { cloud: { name: 'Nubo Cloud', icon: 'assets/icons/cloud.png', apps: [['After Effects', 'telechargements/NuboCloud_AfterEffects.zip'], ['Premiere Pro', 'telechargements/NuboCloud_Premiere.zip']] },
+    kit: { name: 'Nubo Kit', icon: 'assets/icons/kit.png', apps: [['After Effects', 'telechargements/NuboKit.zip']] },
+    rig: { name: 'Nubo Rig', icon: 'assets/icons/rig.png', apps: [['After Effects', '']] } };
+  const gm = document.getElementById('get'), $g = (id) => document.getElementById(id);
+  let gp = null;
+  const setOs = (os) => { $g('gOs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.os === os)); $g('gWin').hidden = os !== 'win'; $g('gMac').hidden = os !== 'mac'; };
+  const setApp = (i) => { const z = gp.apps[i][1]; $g('gApp').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); $g('gZipP').hidden = !z; $g('gZip').href = z || '#'; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-get]'); if (!b) return;
+    gp = G[b.dataset.get]; $g('gTitle').textContent = 'Get ' + gp.name; $g('gIcon').src = gp.icon;
+    $g('gApp').innerHTML = gp.apps.map((a, i) => `<button data-app="${i}">${a[0]}</button>`).join('');
+    setOs(/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'); setApp(0); gm.classList.add('open');
+  });
+  gm.addEventListener('click', (e) => { if (e.target === gm || e.target.closest('[data-close]')) return gm.classList.remove('open'); const o = e.target.closest('[data-os]'); if (o) setOs(o.dataset.os); const a = e.target.closest('[data-app]'); if (a) setApp(+a.dataset.app); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { gm.classList.remove('open'); lg.classList.remove('open'); } });
 
   // legal
   const lg = document.getElementById('legal');
@@ -255,7 +284,7 @@ body{overflow-x:hidden}
     if (cur === target) { raf = 0; last = 0; } else raf = requestAnimationFrame(tick);
   };
   const go = (to) => { if (!raf) cur = se.scrollTop; target = Math.min(max(), Math.max(0, to)); if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('wheel', (e) => { if (e.ctrlKey || lg.classList.contains('open')) return; e.preventDefault(); go((raf ? target : se.scrollTop) + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)); }, { passive: false });
+  addEventListener('wheel', (e) => { if (e.ctrlKey || lg.classList.contains('open') || gm.classList.contains('open')) return; e.preventDefault(); go((raf ? target : se.scrollTop) + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)); }, { passive: false });
   addEventListener('scroll', () => { if (mine) { mine = false; } else if (!raf) target = cur = se.scrollTop; frame(); }, { passive: true });
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'legalBtn') return; const id = a.getAttribute('href').slice(1), el = id === 'top' ? null : document.getElementById(id); if (id !== 'top' && !el) return; e.preventDefault(); go(el ? se.scrollTop + el.getBoundingClientRect().top - 90 : 0); });
 
