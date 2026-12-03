@@ -80,6 +80,12 @@ nav .btn{height:34px;padding:0 13px;font-size:13px;border-radius:10px}
 .faq{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:26px;align-items:flex-start}.faq .col{flex:1 1 420px;min-width:0}
 .q{border-bottom:1px solid var(--line)}.q button{all:unset;cursor:pointer;display:flex;width:100%;padding:16px 0;font-weight:500;font-size:14.5px}.q button span{flex:1}.q button i{font-style:normal;transition:transform .35s}
 .q.open button i{transform:rotate(45deg)}.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}.q.open .a{grid-template-rows:1fr}.q .a>div{overflow:hidden}.q .a p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:26px;margin-top:26px;align-items:start}
+.story p{margin:0 0 14px;color:var(--mute);font-size:15.5px;line-height:1.65}
+.promises{display:flex;flex-direction:column;gap:12px}
+.pr{border-radius:20px;border:1px solid var(--line);background:var(--card);padding:18px 20px;display:flex;flex-direction:column;gap:4px}.pr b{font-size:15px}.pr span{color:var(--mute);font-size:14px}
+.pr:first-child{border-color:var(--line2);background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.07),transparent 60%),var(--card)}
+.next{margin-top:18px;border-radius:20px;border:1px dashed var(--line2);padding:18px 20px;display:flex;flex-direction:column;gap:6px}.next p{margin:0;color:var(--mute);font-size:14.5px}
 .cta{padding:130px 0 90px}.cta h2{font-size:clamp(40px,6vw,64px)}
 footer{border-top:1px solid var(--line);padding-top:24px;font-size:12.5px;color:var(--mute)}
 footer .r{display:flex;flex-wrap:wrap;gap:20px;align-items:center}footer .r a{transition:color .2s}footer .r a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}footer .big{font-family:Unbounded,sans-serif;font-weight:700;font-size:160px;line-height:.82;letter-spacing:-.05em;color:var(--ghost);padding-top:28px;white-space:nowrap;margin-bottom:-.12em;display:flex;justify-content:space-between}
@@ -106,7 +112,7 @@ body{overflow-x:hidden}
 <nav id="nav">
   <a class="brand" href="#top"><img src="assets/hub-logo.png" width="26" height="26" alt="" style="border-radius:7px">Nubo <span>Labs</span></a>
   <div class="links" id="links"><span class="pill" id="pill"></span>
-    <a href="#hub">Hub</a><a href="#n4k">4K</a><a href="#tools">All tools</a><a href="install.html">Install</a><a href="#faq">FAQ</a>
+    <a href="#hub">Hub</a><a href="#n4k">4K</a><a href="#tools">All tools</a><a href="#story">About</a><a href="#faq">FAQ</a>
   </div>
   <button class="theme" id="theme" aria-label="Light or dark"><svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   <a class="btn" href="#hub"><svg class="win"><use href="#win"/></svg>Download</a>
@@ -171,6 +177,24 @@ body{overflow-x:hidden}
     </div>
   </section>
 
+  <section id="story" class="sec">
+    <div class="mono rv">Who we are</div>
+    <h2 class="disp split">A motion designer, <span class="soft">tired of subscriptions.</span></h2>
+    <div class="story">
+      <div class="rv">
+        <p>Nubo Labs started with one motion designer and a pile of monthly bills. One subscription for this tool, another for that plugin, another for a script… It quickly added up to €200, €300, just to do the job. When Adobe moved everything to subscriptions, it stopped feeling like a community and started feeling like a toll.</p>
+        <p>So I built my own Creative Cloud. Same idea: one app that installs your tools and keeps them up to date. Without the catch. Most tools are free, the few paid ones are paid once, and everything is made for editors, with editors.</p>
+        <p style="color:var(--ink)">— bryvn.vfx, founder of Nubo Labs</p>
+      </div>
+      <div class="promises">
+        <div class="pr rv"><b>The price promise</b><span>Pay once, keep it for life. A price on Nubo Labs never goes up, ever. It can only go down, like €1 at Christmas or on Black Friday.</span></div>
+        <div class="pr rv" style="--d:.08s"><b>Mostly free</b><span>Nubo Hub, Nubo Cloud and Nubo Kit cost nothing. No account, no ads, no tracking.</span></div>
+        <div class="pr rv" style="--d:.16s"><b>Built with you</b><span>Ideas and bug reports shape every update. A Discord is coming so we can talk directly.</span></div>
+      </div>
+    </div>
+    <div class="next rv"><span class="mono">What’s next</span><p>Not just plugins: tools to free up disk space, sort and clean your files, compress videos and photos, and keep your computer tidy. It’s only the beginning.</p></div>
+  </section>
+
   <section id="faq" class="sec">
     <div class="mono rv">FAQ</div>
     <h2 class="disp split">Questions.</h2>
@@ -212,11 +236,13 @@ body{overflow-x:hidden}
 (() => {
   // FAQ
   const Q = [
+    ['Who are you?', 'A motion designer who got tired of paying subscriptions for every tool, and built a free, fair alternative for the community. The full story is just above.'],
     ['Which versions are supported?', 'After Effects and Premiere Pro 2022 to 2027, installed from Creative Cloud, on Windows. macOS is coming.'],
     ['Do you collect my data?', 'No. Nothing personal is collected. Only your Nubo 4K license key is checked.'],
     ['Is Nubo Hub free?', 'Yes. Nubo Hub, Nubo Cloud and Nubo Kit are free. Only Nubo 4K is paid: €6.99 once, for life.'],
     ['Does it work with Premiere Pro?', 'Nubo Cloud does, with its Premiere Pro version. Nubo Kit is for After Effects.'],
     ['How many computers per license?', 'Nubo 4K: 3 computers per license.'],
+    ['Will the price go up?', 'Never. You pay once and keep it for life. Prices on Nubo Labs can only go down, during sales.'],
     ['Why does Windows show a warning?', 'Nubo Labs is still young and doesn’t have a Microsoft certificate yet. Click “More info”, then “Run anyway”. The apps are safe.']
   ];
   const fq = document.getElementById('faqs');
