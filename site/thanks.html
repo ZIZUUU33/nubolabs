@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you · Nubo 4K</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0c"><link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--ink:#ececee;--mute:#9a9aa1;--card:rgba(22,22,25,.82);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.2);--chip:rgba(255,255,255,.06);--btn:#f3f3f5;--btnInk:#0b0b0c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px;color:var(--ink);font:15px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:24px}
+.box{width:min(620px,100%);border-radius:26px;background:radial-gradient(80% 120% at 100% 0%,rgba(255,255,255,.08),transparent 60%),var(--card);border:1px solid var(--line2);padding:34px;animation:up .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+.top{display:flex;align-items:center;gap:14px}.top img{width:52px;height:52px;border-radius:13px}
+h1{font-family:Unbounded,sans-serif;font-size:30px;letter-spacing:-.04em;line-height:1.05;margin:0}
+.mono{font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+p{color:var(--mute);margin:16px 0 0}
+.key{margin-top:22px;border-radius:14px;border:1px solid var(--line2);background:#0f0f11;padding:16px;font:500 13px/1.7 'Geist Mono',monospace;word-break:break-all;color:#fff;min-height:84px;user-select:all}
+.key.wait{color:var(--mute)}.key.err{color:#ffb4b4;border-color:#5a2a2e;font-family:Geist,sans-serif}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{flex:1 1 170px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;background:var(--btn);color:var(--btnInk);font:600 14px Geist,sans-serif;border:0;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.4;pointer-events:none}
+ol{margin:22px 0 0;padding-left:20px;color:var(--mute)}ol li{margin:6px 0}ol b{color:var(--ink)}
+.small{font-size:12.5px;margin-top:22px}a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top"><img src="assets/icons/n4k.png" alt=""><div><div class="mono">Payment received</div><h1>Thank you!</h1></div></div>
+  <p>Here is your Nubo 4K key. It works for life, on up to 3 computers. <b style="color:var(--ink)">Keep it somewhere safe.</b></p>
+  <div class="key wait" id="key">Getting your key…</div>
+  <div class="row"><button class="btn" id="copy" disabled>Copy the key</button><a class="btn ghost" id="mail" href="#" aria-disabled="true">E-mail it to me</a></div>
+  <ol>
+    <li><a href="https://github.com/ZIZUUU33/nubolabs/releases/latest" target="_blank" rel="noopener"><b>Download Nubo 4K</b></a> and install it (Windows may warn you: “More info” › “Run anyway”).</li>
+    <li>In Nubo 4K, click <b>“J’ai une clé”</b> (I have a key) and paste it.</li>
+    <li>That’s it. No account, no internet needed after that.</li>
+  </ol>
+  <p class="small">Lost your key? Open this page again from the link in your Stripe receipt, or write to <a href="mailto:nubolabs.fr@gmail.com">nubolabs.fr@gmail.com</a>. · <a href="index.html">Back to Nubo Labs</a></p>
+</div>
+<script>
+(async () => {
+  const el = document.getElementById('key'), copy = document.getElementById('copy'), mail = document.getElementById('mail');
+  const sid = new URLSearchParams(location.search).get('session_id') || '';
+  const fail = (m) => { el.className = 'key err'; el.textContent = m; };
+  if (!sid) return fail('This page needs the link from your payment. If you paid, check your Stripe receipt or write to nubolabs.fr@gmail.com.');
+  for (let i = 0; i < 6; i++) {
+    try {
+      const r = await fetch('/api/licence?session_id=' + encodeURIComponent(sid)), j = await r.json();
+      if (r.ok && j.key) {
+        el.className = 'key'; el.textContent = j.key; copy.disabled = false;
+        copy.onclick = async () => { try { await navigator.clipboard.writeText(j.key); copy.textContent = 'Copied ✓'; setTimeout(() => copy.textContent = 'Copy the key', 2000); } catch (e) { getSelection().selectAllChildren(el); } };
+        mail.href = 'mailto:' + encodeURIComponent(j.email || '') + '?subject=' + encodeURIComponent('My Nubo 4K key') + '&body=' + encodeURIComponent('My Nubo 4K key:\n\n' + j.key + '\n\nDownload: https://github.com/ZIZUUU33/nubolabs/releases/latest');
+        mail.removeAttribute('aria-disabled');
+        return;
+      }
+      if (r.status !== 402) return fail(j.error || 'Something went wrong. Write to nubolabs.fr@gmail.com.');
+    } catch (e) {}
+    await new Promise((res) => setTimeout(res, 4000));   // payment still being confirmed: try again
+  }
+  fail('Your payment is still being confirmed. Reload this page in a minute.');
+})();
+</script>
+</body>
+</html>
