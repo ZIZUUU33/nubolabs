@@ -30,11 +30,10 @@ a{color:inherit;text-decoration:none}
 .win{width:14px;height:14px}
 
 /* nav: wide at the top, glass pill once you scroll, pill on the section you are in */
-nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:760px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:max-width .7s cubic-bezier(.2,.9,.25,1),padding .7s cubic-bezier(.2,.9,.25,1),background-color .5s,border-color .5s,top .7s cubic-bezier(.2,.9,.25,1),box-shadow .5s}
-/* at the very top: wide and see-through; after the first scroll it folds into a glass pill */
-nav.attop{max-width:1000px;padding:14px 4px;background-color:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;top:8px}
-nav:not(.attop){box-shadow:0 10px 30px rgba(0,0,0,.25)}
-nav.attop .pill{opacity:0!important}
+nav{--t:0;position:sticky;top:calc(8px + 6px * var(--t));z-index:10;margin:14px auto 0;max-width:calc(1000px - 240px * var(--t));display:flex;align-items:center;gap:6px;padding:calc(14px - 7px * var(--t)) calc(4px + 3px * var(--t)) calc(14px - 7px * var(--t)) calc(4px + 10px * var(--t));border-radius:14px;background:rgba(18,18,20,calc(.72 * var(--t)));border:1px solid rgba(255,255,255,calc(.08 * var(--t)));backdrop-filter:blur(calc(14px * var(--t)));-webkit-backdrop-filter:blur(calc(14px * var(--t)));box-shadow:0 10px 30px rgba(0,0,0,calc(.25 * var(--t)));will-change:max-width,padding}
+html.light nav{background:rgba(240,239,236,calc(.72 * var(--t)));border-color:rgba(0,0,0,calc(.08 * var(--t)))}
+/* at the very top: wide and see-through; it folds into a glass pill as you scroll (follows the scroll, no jump) */
+nav .pill{transition:transform .5s cubic-bezier(.2,.9,.3,1.05),width .5s cubic-bezier(.2,.9,.3,1.05),opacity .4s}
 nav .brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:Unbounded,sans-serif;font-weight:700;font-size:13.5px}nav .brand span{color:var(--mute);font-weight:500}
 nav .links{position:relative;display:flex;gap:2px}
 nav .links a{position:relative;z-index:1;padding:6px 11px;border-radius:9px;font-size:13px;color:var(--mute);transition:color .3s}
@@ -104,7 +103,7 @@ body{overflow-x:hidden}
 </defs></svg>
 
 <div class="wrap">
-<nav id="nav" class="attop">
+<nav id="nav">
   <a class="brand" href="#top"><img src="assets/hub-logo.png" width="26" height="26" alt="" style="border-radius:7px">Nubo <span>Labs</span></a>
   <div class="links" id="links"><span class="pill" id="pill"></span>
     <a href="#hub">Hub</a><a href="#n4k">4K</a><a href="#tools">All tools</a><a href="install.html">Install</a><a href="#faq">FAQ</a>
@@ -294,15 +293,23 @@ body{overflow-x:hidden}
   const nav = document.getElementById('nav'), pill = document.getElementById('pill'), glow = document.getElementById('glow');
   const links = [...document.querySelectorAll('#links a[href^="#"]')], secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   const shots = [...document.querySelectorAll('.shot img')];
-  let lastOn = null;
+  let lastOn = null, navT = 0, on0 = true, navRaf = 0;
+  // 0 at the top, 1 after ~160 px of scroll, eased, and smoothed frame to frame: the bar follows the page, no jump
+  function navStep() {
+    const g = Math.min(1, se.scrollTop / 160), e = g * g * (3 - 2 * g);
+    navT += (e - navT) * .2; if (Math.abs(e - navT) < .002) navT = e;
+    nav.style.setProperty('--t', navT.toFixed(3));
+    const z = navT < .05; if (z !== on0) { on0 = z; lastOn = undefined; frame(); }
+    navRaf = navT === e ? 0 : requestAnimationFrame(navStep);
+  }
   function frame() {
     const y = se.scrollTop, m = max();
-    nav.classList.toggle('attop', y < 12);
+    if (!navRaf) navRaf = requestAnimationFrame(navStep);
     glow.style.transform = `translate3d(0,${-y * .15}px,0)`;
     let on = null; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .45) on = links[i]; });
     if (on !== lastOn) {
       links.forEach((a) => a.classList.toggle('on', a === on)); lastOn = on;
-      if (on) { pill.style.opacity = 1; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = `translateX(${on.offsetLeft}px)`; } else pill.style.opacity = 0;
+      if (on && !on0) { pill.style.opacity = 1; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = `translateX(${on.offsetLeft}px)`; } else pill.style.opacity = 0;
     }
     const h = innerHeight;
     shots.forEach((el) => { const r = el.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) return; el.style.transform = `translate3d(0,${((r.top + r.height / 2 - h / 2) / h * -18).toFixed(1)}px,0) scale(1.04)`; });
