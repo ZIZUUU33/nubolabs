@@ -1,501 +1,273 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nubo Labs · Plugins After Effects et Premiere Pro</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nubo Labs : plugins pour After Effects et Premiere Pro. Nubo Motion, Nubo Cloud, Nubo Kit et Nubo 4K.">
-<meta property="og:title" content="Nubo Labs"><meta property="og:description" content="Plugins pour After Effects et Premiere Pro."><meta property="og:image" content="/assets/og.png">
+<title>Nubo Labs · Tools for After Effects & Premiere Pro</title>
+<meta name="description" content="Nubo Labs: simple tools for video editors. Nubo Hub, Nubo 4K, Nubo Cloud, Nubo Kit and Nubo Rig for After Effects and Premiere Pro.">
+<meta property="og:title" content="Nubo Labs"><meta property="og:description" content="Simple tools for After Effects and Premiere Pro. One app to get them all."><meta property="og:image" content="/assets/og.png">
 <meta name="theme-color" content="#0b0b0c"><link rel="icon" href="/assets/favicon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-a{color:inherit}a:hover{opacity:.7}
-.mk{width:50px;height:24px;display:block}
-.fx:hover .mk.float{animation:hfloat 1.7s ease-in-out infinite}.fx:hover .mk.pop{animation:pop 1.4s cubic-bezier(.3,1.6,.5,1) infinite}.fx:hover .mk.glitch{animation:glitch 1.3s steps(1) infinite}.fx:hover .mk.wig{animation:wig .35s linear infinite}.fx:hover .mk.bass{animation:bass .5s ease-out infinite}.fx:hover .tx span{display:inline-block;animation:tb 1.3s cubic-bezier(.3,1.6,.5,1) infinite}.fx:hover .tx span:nth-child(2){animation-delay:.08s}.fx:hover .tx span:nth-child(3){animation-delay:.16s}.fx:hover .tx span:nth-child(4){animation-delay:.24s}
-@keyframes hfloat{0%,100%{transform:none}25%{transform:translate(1.5px,-6px)}50%{transform:translate(2.5px,0)}75%{transform:translate(1px,6px)}}
-@keyframes pop{0%{transform:scale(0)}40%,100%{transform:scale(1)}}
-@keyframes glitch{0%{opacity:0}18%{opacity:1;transform:translate(-6px,0);clip-path:inset(0 0 55% 0)}24%{transform:translate(5px,0);clip-path:inset(40% 0 0 0)}36%,100%{transform:none;clip-path:inset(0)}}
-@keyframes wig{25%{transform:translate(3px,-2px) rotate(2deg)}50%{transform:translate(-2px,2px)}75%{transform:translate(2px,1px) rotate(-2deg)}}
-@keyframes bass{0%{transform:scale(1.18)}60%,100%{transform:scale(1)}}
-@keyframes tb{0%{transform:translateY(-22px);opacity:0}35%,100%{transform:none;opacity:1}}
-@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.08)}
-.qa button{all:unset;cursor:pointer;display:flex;width:100%;font-size:14px;font-weight:500}.qa .pl{transition:transform .3s ease}.qa .ans{display:grid;transition:grid-template-rows .35s ease}
-.rv{opacity:0;translate:0 44px;filter:blur(8px);transition:opacity 1s ease var(--d,0s),translate 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s),filter 1s ease var(--d,0s)}
+:root{--bg:#0b0b0c;--grain:rgba(255,255,255,.035);--ink:#ececee;--mute:#9a9aa1;--card:rgba(22,22,25,.82);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.2);--chip:rgba(255,255,255,.06);--glass:rgba(18,18,20,.72);--btn:#f3f3f5;--btnInk:#0b0b0c;--ghost:rgba(255,255,255,.05);--sheet:#151518;--veil:rgba(0,0,0,.5)}
+html.light{--bg:#e7e6e3;--grain:rgba(0,0,0,.055);--ink:#121213;--mute:#5f5f66;--card:rgba(242,241,238,.78);--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.22);--chip:rgba(0,0,0,.05);--glass:rgba(240,239,236,.72);--btn:#121213;--btnInk:#f3f3f5;--ghost:rgba(0,0,0,.06);--sheet:#f1f0ed;--veil:rgba(231,230,227,.6)}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--grain) 1px,transparent 1px);background-size:3px 3px;color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .4s,color .4s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.mono{font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.disp{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1.02;margin:0}
+.disp .soft{font-weight:500;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 20px;border-radius:12px;background:var(--btn);color:var(--btnInk);font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.chip{font-family:'Geist Mono',monospace;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--chip);white-space:nowrap}
+.card{border-radius:22px;background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(0,0,0,.18)}
+.shot{position:relative;height:300px;border-radius:16px;overflow:hidden;background:#0c0c0e;border:1px solid rgba(255,255,255,.07)}
+.shot img{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 14px);object-fit:cover;object-position:left top;border-radius:10px 10px 0 0;will-change:transform}
+.win{width:14px;height:14px}
+
+/* nav: glass bar, active section pill, reading progress line */
+nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:760px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+nav .brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:Unbounded,sans-serif;font-weight:700;font-size:13.5px}nav .brand span{color:var(--mute);font-weight:500}
+nav .links{position:relative;display:flex;gap:2px}
+nav .links a{position:relative;z-index:1;padding:6px 11px;border-radius:9px;font-size:13px;color:var(--mute);transition:color .3s}
+nav .links a.on{color:var(--ink)}
+nav .pill{position:absolute;top:0;height:100%;border-radius:9px;background:var(--chip);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.05),width .5s cubic-bezier(.2,.9,.3,1.05),opacity .3s}
+nav .prog{position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--ink);opacity:.55;transform-origin:left;transform:scaleX(0)}
+nav .theme{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;margin:0 2px}
+nav .btn{height:34px;padding:0 13px;font-size:13px;border-radius:10px}
+@media (max-width:720px){nav .links{display:none}}
+
+/* text: words rise in one after another */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>i{display:inline-block;font-style:normal;transform:translateY(105%);filter:blur(6px);opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),filter .9s ease,opacity .7s ease;transition-delay:calc(var(--i)*55ms)}
+.split.in .w>i{transform:none;filter:none;opacity:1}
+.rv{opacity:0;translate:0 40px;filter:blur(8px);transition:opacity 1s ease var(--d,0s),translate 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s),filter 1s ease var(--d,0s)}
 .rv.in{opacity:1;translate:none;filter:none}
-.lift.rv{transition:transform .25s ease,box-shadow .25s ease,opacity 1s ease var(--d,0s),translate 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s),filter 1s ease var(--d,0s)}
-.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bgfx i{position:absolute;display:block;border-radius:50%;will-change:transform}
 
-@media (max-width:760px){.hide-sm{display:none !important}}
+/* sections */
+.hero{padding:84px 0 44px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end}
+.hero h1{font-size:clamp(42px,6.4vw,70px)}
+.hub{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(80% 120% at 100% 0%,rgba(255,255,255,.09),transparent 60%),var(--card);border:1px solid var(--line2);padding:34px;display:flex;flex-wrap:wrap;gap:30px;align-items:center}
+.hub .shotbig{flex:1.4 1 420px;min-width:0;position:relative}
+.hub .shotbig img{position:relative;display:block;width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.55);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.hub:hover .shotbig img{transform:perspective(1400px) rotateY(-2deg) rotateX(1deg) translateY(-4px)}
+.ticks{display:flex;flex-direction:column;gap:9px;font-size:14px}.ticks span{display:flex;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px;margin-top:18px}
+.ph{display:flex;align-items:center;gap:14px}.ph img{width:46px;height:46px;border-radius:12px;flex-shrink:0}
+.ph .n{font-family:Unbounded,sans-serif;font-weight:700;font-size:24px;line-height:1.05;letter-spacing:-.5px}
+.ph .chip{margin-left:auto}
+.desc{margin:0;font-size:15px;line-height:1.55;color:var(--mute);min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1 1 180px}
+.sec{padding:110px 0 0}.sec h2{font-size:clamp(30px,4vw,44px);margin-top:10px}
+.list{margin-top:26px;border-radius:22px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.li{display:flex;align-items:center;gap:16px;padding:16px 20px;border-top:1px solid var(--line);transition:background .2s}
+.li:first-child{border-top:0}.li:hover{background:var(--chip)}
+.li img{width:42px;height:42px;border-radius:11px}
+.li .t{flex:1;min-width:0}.li .t b{font-size:15px}.li .t span{display:block;color:var(--mute);font-size:13px}
+.li .tags{display:flex;gap:6px}
+.li .btn{height:38px;font-size:13px;padding:0 16px}
+@media (max-width:640px){.li .tags{display:none}}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.help a{border-radius:20px;border:1px solid var(--line);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .3s,background .2s}
+.help a:hover{transform:translateY(-3px)}.help a b{font-size:15px}.help a span{color:var(--mute);font-size:13.5px}.help a i{font-style:normal;font-weight:600;font-size:13px;margin-top:auto;padding-top:8px}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:4px 26px;margin-top:26px}
+.q{border-bottom:1px solid var(--line)}.q button{all:unset;cursor:pointer;display:flex;width:100%;padding:16px 0;font-weight:500;font-size:14.5px}.q button span{flex:1}.q button i{font-style:normal;transition:transform .35s}
+.q.open button i{transform:rotate(45deg)}.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}.q.open .a{grid-template-rows:1fr}.q .a>div{overflow:hidden}.q .a p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.cta{padding:130px 0 90px}.cta h2{font-size:clamp(40px,6vw,64px)}
+footer{border-top:1px solid var(--line);padding-top:24px;font-size:12.5px;color:var(--mute)}
+footer .r{display:flex;flex-wrap:wrap;gap:20px;align-items:center}footer .big{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(80px,15vw,200px);line-height:.9;letter-spacing:-6px;color:var(--ghost);padding-top:24px;white-space:nowrap;margin-bottom:-28px;overflow:hidden}
+.modal{position:fixed;inset:0;z-index:30;background:var(--veil);backdrop-filter:blur(8px);display:none;justify-content:center;align-items:flex-start;padding:110px 16px 16px}
+.modal.open{display:flex;animation:fade .25s ease}.modal>div{width:min(460px,100%);border-radius:18px;background:var(--sheet);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;animation:pop .4s cubic-bezier(.2,.9,.3,1.1)}
+.modal p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}.modal p b{color:var(--ink)}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.glow{position:fixed;inset:-30% -10% auto;height:80%;pointer-events:none;z-index:0;background:radial-gradient(40% 50% at 30% 40%,rgba(255,255,255,.05),transparent 70%);will-change:transform}
 </style>
-
 </head>
 <body>
-<div id="root"></div>
-<template id="tpl">
+<div class="glow" id="glow"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="win" viewBox="0 0 24 24"><path d="M3 5l8-1v8H3zM13 3.7 21 3v9h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-1z" fill="currentColor"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
-<div style="{{themeVars}} background-color: var(--bg); background-image: radial-gradient(var(--grain) 1px, transparent 1px); background-size: 3px 3px; color: var(--ink); font-family: Geist, system-ui, sans-serif; font-size: 15px; line-height: 1.5; position: relative; overflow: hidden; min-height: 100vh">
-<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><symbol id="nmark" viewBox="308 291 920 441"><path fill-rule="evenodd" d="M331 439 L554 438 L580 330 Q585 311 605 311 H854 Q872 311 880 328 L956 485 L1203 540 Q1212 543 1204 546 L978 551 L1015 630 H881 L951 712 H578 Q554 712 554 688 V510 L331 444 Q324 441 331 439 Z M584 386 L952 484 L571 440 Z M588 552 H637 C636 566 644 578 657 578 C670 578 679 566 678 552 H768 C761 581 722 601 679 601 C636 601 596 582 588 552 Z M793 552 H848 C847 566 856 578 868 578 C881 578 889 566 889 552 H960 C953 579 919 597 877 597 C836 597 802 579 793 552 Z M689 672 L773 627 L784 643 Z M792 643 L803 627 L887 672 Z"></path></symbol><symbol id="bmark" viewBox="188 196 2396 3296"><path d="M 1816.5 1787.6 C 1887 1787.6 1943.6 1801.8 2009.4 1822.5 C 2048.4 1834.7 2086.8 1852.1 2122.2 1872.5 C 2164.1 1896.7 2199.4 1923.3 2232.3 1958.7 C 2251.2 1979 2270.4 1999 2288.5 2020 C 2309.6 2044.5 2331.9 2068 2353 2092.5 C 2372.4 2115 2393.6 2135.9 2413 2158.5 C 2459.4 2212.5 2501.1 2252.9 2537 2316 C 2555.9 2349.1 2571.3 2397.3 2576.9 2435 C 2582.9 2475.9 2582.9 2517.4 2578.9 2558.5 C 2577.5 2572.5 2575.7 2586.5 2574.2 2600.5 C 2567 2669.6 2557.2 2738.4 2550.4 2807.5 C 2545.3 2859.6 2541.6 2910.9 2530.9 2962.5 C 2528.7 2973.4 2526.4 2984.2 2523.5 2995 C 2494.4 3102.6 2454 3169.3 2360.7 3233.4 C 2294.9 3278.7 2231.2 3318.2 2162.4 3358.4 C 2134.3 3374.9 2106.9 3392.2 2079 3408.9 C 2079 3408.9 2077 3410.1 2077 3410.1 C 2052.4 3424.1 2025.9 3437.7 1999.4 3447.7 C 1934.6 3472.3 1868.4 3485.5 1799 3485.8 C 1772 3486 1745 3485 1718 3484.9 C 1690.7 3484.8 1663.3 3485.2 1636 3485.9 C 1614.8 3486.5 1593.7 3488.6 1572.5 3489.8 C 1535.2 3491.9 1497.8 3492.1 1460.5 3492.1 C 1460.5 3492.1 1455 3492.1 1455 3492.1 C 1406.6 3492 1356.1 3490.9 1307.5 3489.6 C 1307.5 3489.6 1297 3489.3 1297 3489.3 C 1277 3488.6 1257 3486.9 1237 3486.2 C 1203 3485 1169 3483.6 1135 3482.8 C 1088.5 3481.7 1041.8 3484.9 995.5 3480.8 C 958 3477.5 923.5 3476.9 885 3478.2 C 868 3478.8 851 3480.6 834 3481.4 C 821 3482.1 808 3482.2 795 3482.3 C 726.7 3482.9 658.3 3483.4 590 3482.5 C 573.8 3482.3 557.7 3481.8 541.5 3481.1 C 516.4 3480 497.1 3477.9 471 3477.3 C 433.8 3476.5 381.1 3476 345.5 3477.2 C 316.2 3478.2 287.4 3484.3 258 3481.9 C 191.6 3476.5 184.8 3442.5 190.4 3380.5 C 191.8 3364.2 194 3347.9 195.5 3331.6 C 197.4 3309.5 195.8 3287.2 197.1 3265 C 198.2 3247 200.4 3229 201.6 3211 C 201.6 3211 201.8 3208.5 201.8 3208.5 C 202.9 3188 203.8 3167.5 203.6 3147 C 203.3 3117.3 201.5 3087.7 201.4 3058 C 201.4 3058 201.4 3051.5 201.4 3051.5 C 201.5 3024.2 201.4 2996.8 201.4 2969.5 C 201.4 2920.8 203.5 2872.2 203.7 2823.5 C 204 2761.7 204.2 2699.8 205.8 2638 C 206.5 2610.9 210.7 2584 212.7 2557 C 214 2540.7 213.9 2524.3 213.7 2508 C 213.3 2453.2 213.9 2398.3 212.7 2343.5 C 212.4 2333.2 211.8 2322.8 211.2 2312.5 C 209.9 2292.5 207.4 2272.5 206.1 2252.5 C 206.1 2252.5 206 2249.5 206 2249.5 C 205.1 2231.8 204.5 2214.2 204 2196.5 C 204 2196.5 203.9 2191 203.9 2191 C 203 2138.5 202.7 2085.8 207.2 2033.5 C 209.5 2006.5 211.5 1979.4 214.9 1952.5 C 220.5 1908.5 223.5 1884.4 272 1876.2 C 294.8 1872.3 317.7 1868.7 340.5 1864.9 C 375.8 1859.1 411.8 1862.8 447.5 1862.6 C 518.9 1862.2 589.8 1851.9 661 1846.3 C 661 1846.3 663.5 1846.1 663.5 1846.1 C 663.5 1846.1 669.5 1845.7 669.5 1845.7 C 726.3 1841.9 783.1 1837.5 840 1834.6 C 875.7 1832.7 911.3 1828.5 947 1826.7 C 986.8 1824.6 1026.7 1826 1066.5 1824.9 C 1071 1824.8 1075.5 1824.6 1080 1824.4 C 1113.7 1822.7 1147.4 1820.8 1181 1817.5 C 1217.6 1814 1254 1808.7 1290.5 1805 C 1330.3 1800.9 1370.5 1801.8 1410.5 1800.8 C 1410.5 1800.8 1416 1800.7 1416 1800.7 C 1418.7 1800.6 1421.3 1800.5 1424 1800.4 C 1459.7 1798.7 1495.3 1796.4 1531 1795.2 C 1531 1795.2 1541 1794.9 1541 1794.9 C 1589.3 1793.7 1637.7 1794.6 1686 1793.3 C 1686 1793.3 1691 1793.2 1691 1793.2 C 1696.2 1793 1701.3 1792.8 1706.5 1792.5 C 1743.2 1790.2 1779.8 1787.7 1816.5 1787.6 z"></path><path d="M 358.5 197.3 C 383.7 197.2 416.6 204.5 442 207.8 C 459.3 210.1 476.6 211.5 494 212.7 C 537.2 215.7 580.5 213.4 623.8 215.5 C 660 217.3 702.4 219.9 737 222.1 C 737 222.1 739.5 222.2 739.5 222.2 C 789.6 226.2 839.5 232.3 889.5 236.6 C 889.5 236.6 893.5 236.9 893.5 236.9 C 923 239 952.5 240.4 982 243 C 1000.2 244.7 1018.4 247.2 1036.5 249.7 C 1063.7 253.5 1090.7 257.3 1118 260.4 C 1118 260.4 1120.5 260.7 1120.5 260.7 C 1141.3 262.8 1162.1 264.8 1183 265.8 C 1218.8 267.5 1254.7 268.1 1290.5 269.8 C 1313.8 271 1350.5 275.8 1371.5 279.2 C 1411.1 285.6 1450.5 293 1490 300 C 1490 300 1494 300.7 1494 300.7 C 1511.2 303.6 1528.3 306.4 1545.5 309.2 C 1649.6 325.9 1754.1 340.1 1858 357.9 C 1872.6 360.4 1887.1 363.5 1901.5 367 C 1940.5 376.3 1979.5 385.3 2018.8 393.4 C 2037.6 397.3 2056.3 401.8 2075 406 C 2075 406 2076.4 406.4 2076.4 406.4 C 2107.4 413.9 2142.9 427.6 2172 440.8 C 2239.5 471.5 2298.1 501.3 2343.9 561.5 C 2348.6 567.7 2353.2 573.9 2357.8 580.1 C 2408.1 647.6 2459.3 714.5 2509 782.5 C 2513.4 788.6 2517.7 794.8 2521.9 801 C 2539.2 826.4 2556.7 866.5 2561.9 897 C 2569.7 943.3 2567.6 994.4 2559.4 1040.6 C 2551 1088.4 2540.8 1135.8 2532.5 1183.6 C 2532.5 1183.6 2532.2 1185.5 2532.2 1185.5 C 2532.1 1186.5 2531.9 1187.5 2531.8 1188.5 C 2520.5 1258 2512.6 1329.3 2483.6 1393.4 C 2454.1 1458.5 2411.2 1490.5 2349.6 1522.3 C 2329 1533 2308.2 1543.5 2287 1552.9 C 2230.1 1578.1 2172.8 1602.6 2115.3 1626.4 C 2022.8 1664.6 1938.2 1669.7 1839.5 1676 C 1812.6 1677.7 1785.9 1680.5 1759 1682.2 C 1759 1682.2 1756.5 1682.4 1756.5 1682.4 C 1694.1 1687.3 1631.8 1692.8 1569.5 1699.2 C 1569.5 1699.2 1566 1699.6 1566 1699.6 C 1558.3 1700.4 1550.7 1701.2 1543 1702 C 1469.4 1709.2 1396.1 1718.9 1322.5 1725.7 C 1322.5 1725.7 1320.5 1725.9 1320.5 1725.9 C 1307.7 1726.9 1294.8 1728.1 1282 1729.4 C 1226.4 1734.8 1170.8 1740.8 1115.1 1745.5 C 1093.7 1747.3 1072 1748.8 1050.5 1749.3 C 1021 1750.1 991.9 1751.3 962.5 1754.6 C 927.5 1758.6 892.5 1763.4 857.5 1767.7 C 857.5 1767.7 855.5 1767.9 855.5 1767.9 C 841 1769.4 826.5 1770.8 812 1772 C 762.9 1775.9 714.1 1782 665 1785.8 C 665 1785.8 662.5 1786 662.5 1786 C 629 1787.9 595.5 1790.7 562 1792.8 C 562 1792.8 559 1793 559 1793 C 554 1793.2 549 1793.4 544 1793.6 C 507.8 1795 471.7 1796.5 435.5 1798.1 C 412.5 1799.2 384.2 1802 362.5 1804.2 C 362.5 1804.2 361 1804.3 361 1804.3 C 336.5 1807.2 312.2 1812.5 287.5 1812.6 C 268.8 1812.7 240.5 1808.6 226.7 1794.6 C 215.7 1783.5 217 1761.3 217.3 1747 C 218 1715.9 226.5 1686 227.8 1655 C 228.6 1635.5 228.5 1616 230.5 1596.7 C 234.3 1560.4 237.8 1524 238.1 1487.5 C 238.4 1460 236.3 1432.5 237 1405 C 237.6 1377.8 239.9 1350.7 240.5 1323.5 C 240.8 1313.5 240 1303.5 240.2 1293.5 C 240.6 1275.8 241.5 1258.2 242.1 1240.5 C 243.9 1188 244.2 1135.4 246.5 1082.9 C 246.5 1082.9 246.9 1074.5 246.9 1074.5 C 246.9 1074.5 247.1 1071 247.1 1071 C 249.1 1037.8 249.4 1004.7 250.9 971.5 C 250.9 971.5 251.1 967.5 251.1 967.5 C 252 951 253 934.5 254.2 918 C 255.6 899.3 258.5 880.7 260.4 862 C 263.5 832.6 262.5 803 262.6 773.5 C 262.7 730.5 263.2 687.5 262.7 644.5 C 262.2 609.5 258.6 574.5 257.9 539.5 C 257.8 534.2 257.8 528.8 257.8 523.5 C 257.4 476.7 258.1 429.8 258 383 C 258 347.2 257 311.3 257.5 275.5 C 257.7 257.1 259.2 240.9 270.7 225.7 C 287.1 204.1 333.3 197.4 358.5 197.3 z"></path></symbol></defs></svg>
-  <!-- fond fixe : lumières floues qui glissent plus lentement que la page -->
-  <div class="bgfx" aria-hidden="true">
-    <i data-sp="0.06" style="top: 8%; left: -12%; width: 640px; height: 640px; background: var(--blob); filter: blur(110px)"></i>
-    <i data-sp="0.14" style="top: 55%; right: -16%; width: 720px; height: 720px; background: var(--blob); filter: blur(120px)"></i>
-    <i data-sp="0.22" style="top: 120%; left: 20%; width: 560px; height: 560px; background: var(--blob); filter: blur(120px)"></i>
-    <i data-sp="0.1" style="top: -30%; left: 30%; width: 1400px; height: 260px; border-radius: 40%; background: var(--blob); opacity: .55; filter: blur(90px); rotate: -28deg"></i>
+<div class="wrap">
+<nav id="nav">
+  <a class="brand" href="#top"><img src="assets/hub-logo.png" width="26" height="26" alt="" style="border-radius:7px">Nubo <span>Labs</span></a>
+  <div class="links" id="links"><span class="pill" id="pill"></span>
+    <a href="#hub">Hub</a><a href="#n4k">4K</a><a href="#tools">All tools</a><a href="install.html">Install</a><a href="#faq">FAQ</a>
+  </div>
+  <button class="theme" id="theme" aria-label="Light or dark">◐</button>
+  <a class="btn" href="#hub"><svg class="win"><use href="#win"/></svg>Download</a>
+  <span class="prog" id="prog"></span>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:18px">
+      <span class="rv" style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)"><b style="background:var(--btn);color:var(--btnInk);border-radius:6px;padding:2px 7px;font-weight:600">New</b>Nubo Hub: every tool in one app</span>
+      <h1 class="disp split">Simple tools for <span class="soft">After Effects &amp; Premiere.</span></h1>
+    </div>
+    <div class="rv" style="--d:.3s;flex:1 1 260px;display:flex;flex-direction:column;gap:14px;padding-bottom:8px">
+      <p style="margin:0;color:var(--mute)">Made by an editor, for editors. Fair prices, no subscription, everything in one place.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#hub" style="height:40px;font-size:13px">Get Nubo Hub</a><a class="btn ghost" href="#tools" style="height:40px;font-size:13px">See all tools</a></div>
+    </div>
+  </section>
+
+  <section id="hub" class="hub rv">
+    <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px">
+      <div class="ph"><img src="assets/hub-logo.png" alt="" style="width:58px;height:58px;border-radius:15px;box-shadow:0 14px 34px rgba(0,0,0,.45)"><div><div class="mono">Start here · Free</div><div class="disp" style="font-size:34px">Nubo Hub</div></div></div>
+      <p style="margin:0;font-size:17px;line-height:1.5">All your Nubo Labs tools, <span style="color:var(--mute)">in one app. Like Creative Cloud, without the subscription.</span></p>
+      <div class="ticks"><span><svg width="14" height="14"><use href="#tick"/></svg>Install Cloud, Kit and Rig in one click</span><span><svg width="14" height="14"><use href="#tick"/></svg>Automatic updates, nothing to do</span><span><svg width="14" height="14"><use href="#tick"/></svg>Open your plugins and Nubo 4K from one place</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px"><a class="btn" style="height:50px;padding:0 24px;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.35)" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar"><svg class="win"><use href="#win"/></svg>Download Nubo Hub</a><span style="font-size:12.5px;color:var(--mute)">Free · Windows 10 &amp; 11 · 31 MB</span></div>
+    </div>
+    <div class="shotbig"><img src="assets/shot-hub.png" alt="Nubo Hub"></div>
+  </section>
+
+  <div class="grid2">
+    <article id="n4k" class="card rv" style="--d:.08s">
+      <div class="ph"><img src="assets/icons/n4k.png" alt=""><div><div class="n">Nubo 4K</div><div class="mono">Windows app · 1.7</div></div><span class="chip">€6.99 · lifetime</span></div>
+      <p class="desc">Paste a YouTube, X, TikTok or Instagram link. Get the video in real 4K, ready for After Effects. Split vocals and music with on-device AI.</p>
+      <div class="shot"><img src="assets/shot-4k.png" alt="Nubo 4K" loading="lazy"></div>
+      <div class="row"><a class="btn" href="https://buy.stripe.com/test_fZu8wOeKh2U88Kx6cSabK00" target="_blank" rel="noopener"><svg class="win"><use href="#win"/></svg>Buy · €6.99</a><a class="btn ghost" href="#tools">Learn more</a></div>
+    </article>
+    <article id="cloud" class="card rv" style="--d:.16s">
+      <div class="ph"><img src="assets/icons/cloud.png" alt=""><div><div class="n">Nubo Cloud</div><div class="mono">AE · Premiere Pro · 1.7</div></div><span class="chip">Free</span></div>
+      <p class="desc">Your sounds, videos, images and presets in one panel. Preview, trim, drop into your comp. Paste a link, it lands in your library.</p>
+      <div class="shot"><img src="assets/card-cloud.png" alt="Nubo Cloud" loading="lazy"></div>
+      <div class="row"><a class="btn" href="#hub">Get it with Nubo Hub</a><a class="btn ghost" href="telechargements/NuboCloud_AfterEffects.zip">.zip only</a></div>
+    </article>
   </div>
 
-  <!-- navigation flottante -->
-  <div style="position: sticky; top: 16px; z-index: 5; display: flex; justify-content: center; padding: 16px 16px 0">
-    <nav aria-label="Navigation principale" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 7px 7px 7px 14px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0, 0, 0, .06)">
-      <a href="#top" style="display: flex; align-items: center; gap: 8px; text-decoration: none">
-        <svg width="34" height="16" style="fill: var(--ink)" aria-hidden="true"><use href="#nmark"></use></svg>
-        <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 14px">Nubo <span style="font-weight: 500; color: var(--mute)">Labs</span></span>
-      </a>
-      <div class="hide-sm" style="display: flex; gap: 18px; font-size: 13px; color: var(--mute)">
-        <a href="#library" style="text-decoration: none">Cloud</a>
-        <a href="#nubo4k" style="text-decoration: none">4K</a>
-        <a href="install.html" style="text-decoration: none">Installer</a>
-        <a href="#guide" style="text-decoration: none">Guide</a>
-        <a href="#faq" style="text-decoration: none">FAQ</a>
-      </div>
-      <div role="group" aria-label="Thème" style="display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--chip)">
-        <button onClick="{{setLight}}" aria-label="Thème clair" aria-pressed="{{lightOn}}" style="{{lightStyle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg></button>
-        <button onClick="{{setDark}}" aria-label="Thème sombre" aria-pressed="{{darkOn}}" style="{{darkStyle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></button>
-      </div>
-      <a href="#nubohub" style="height: 36px; padding: 0 14px; border-radius: 10px; background: var(--btn); color: var(--btnInk); font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-family: inherit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>Télécharger</a>
-    </nav>
-  </div>
-
-  <main id="top" style="position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px">
-    <!-- en-tête -->
-    <section class="rv" style="padding: 72px 0 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
-      <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px">
-        <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute)"><b style="background: var(--btn); color: var(--btnInk); border-radius: 6px; padding: 2px 7px; font-weight: 600">Nouveau</b>Nubo Hub : tous tes outils dans une seule appli</span>
-        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -2px">Des outils pour<br><span style="font-weight: 500; color: var(--mute)">After Effects.</span></h1>
-      </div>
-      <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px">
-        <p style="margin: 0; color: var(--mute)">Des outils signés bryvn.vfx pour ranger, aller plus vite et récupérer tes vidéos.</p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px">
-          <a href="#nubohub" style="text-decoration: none; padding: 6px 12px; border-radius: 9px; background: var(--chip)"><b>Hub</b> <span style="color: var(--mute)">installe tout</span></a>
-          <a href="#library" style="text-decoration: none; padding: 6px 12px; border-radius: 9px; background: var(--chip)"><b>Cloud</b> <span style="color: var(--mute)">range</span></a>
-          <a href="#nubo4k" style="text-decoration: none; padding: 6px 12px; border-radius: 9px; background: var(--chip)"><b>4K</b> <span style="color: var(--mute)">télécharge</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Nubo Hub : la porte d'entrée -->
-    <section id="nubohub" class="rv" style="position: relative; overflow: hidden; margin-bottom: 18px; border-radius: 26px; background: radial-gradient(80% 120% at 100% 0%, rgba(255,255,255,.09), transparent 60%), var(--card); border: 1px solid var(--line2); padding: 34px; display: flex; flex-wrap: wrap; gap: 30px; align-items: center">
-      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-        <div style="display: flex; align-items: center; gap: 14px"><img src="assets/hub-logo.png" width="58" height="58" alt="" style="border-radius: 15px; box-shadow: 0 14px 34px rgba(0,0,0,.45)"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--mute)">COMMENCE ICI · GRATUIT</span><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -1px">Nubo Hub</span></div></div>
-        <p style="margin: 0; font-size: 17px; line-height: 1.5">Tous tes outils Nubo Labs, <span style="color: var(--mute)">dans une seule appli. Comme Creative Cloud, sans abonnement.</span></p>
-        <div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px">
-          <span style="display: flex; align-items: center; gap: 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Installe Cloud, Kit et Rig en un clic</span>
-          <span style="display: flex; align-items: center; gap: 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Mises à jour automatiques, sans rien faire</span>
-          <span style="display: flex; align-items: center; gap: 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Ouvre tes plugins et Nubo 4K au même endroit</span>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 4px">
-          <a href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar" style="height: 50px; padding: 0 24px; border-radius: 13px; background: var(--btn); color: var(--btnInk); font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.35)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8-1v8H3zM13 3.7 21 3v9h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-1z" fill="currentColor"></path></svg>Télécharger Nubo Hub</a>
-          <span style="font-size: 12.5px; color: var(--mute)">Gratuit · Windows 10 et 11 · 31 Mo</span>
-        </div>
-      </div>
-      <div style="flex: 1.4 1 420px; min-width: 0; position: relative">
-        <div style="position: absolute; inset: 10% 8% -6% 8%; background: radial-gradient(closest-side, rgba(255,255,255,.12), transparent); filter: blur(30px)"></div>
-        <img src="assets/shot-hub.png" alt="Aperçu de Nubo Hub" style="position: relative; display: block; width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 70px rgba(0,0,0,.55); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg)">
-      </div>
-    </section>
-
-    <!-- Nubo 4K : mis en avant, en douceur -->
-    <a href="#nubo4k" class="rv lift" style="margin-bottom: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 14px; text-decoration: none; flex-wrap: wrap">
-      <svg viewBox="0 0 128 128" width="40" height="40" aria-hidden="true" style="display:block;flex-shrink:0;border-radius:12px"><rect width="128" height="128" rx="30" fill="#0e0e10"/><rect x=".5" y=".5" width="127" height="127" rx="29.5" fill="none" stroke="#2a2a30"/><path fill="#f3f3f5" d="M38 84a20 20 0 0 1-2.5-39.8A26 26 0 0 1 87 40a22 22 0 0 1 3 44z"/><path fill="#0e0e10" d="M60.535000000000004 55.5V72.0H56.025000000000006V57.502H57.411L48.831 66.984L48.809000000000005 65.554H63.175V68.92H45.487V65.708L54.771 55.5ZM65.441 72.0V55.5H69.973V68.37L68.763 67.424L78.113 55.5H82.931L69.555 72.0ZM73.31700000000001 64.124 76.661 61.352000000000004 83.15100000000001 72.0H77.981Z"/><path d="M64 90v16M56 99l8 8 8-8" stroke="#3fbf6a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 260px; min-width: 0"><b style="font-size: 15px">Nubo 4K <span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; color: var(--mute); margin-left: 6px">NOUVEAU · 1.7</span></b><span style="font-size: 13.5px; color: var(--mute)">Télécharge en 4K depuis un lien, et sépare voix et musique avec l’IA.</span></span>
-      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: var(--chip)">6,99 € · à vie</span>
-      <span style="font-size: 13px; font-weight: 600">Découvrir →</span>
-    </a>
-
-    <!-- les deux plugins -->
-    <section id="telecharger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 18px">
-      <article class="lift rv" data-d="0.08" style="min-width: 0; border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; align-items: center; gap: 14px">
-          <svg viewBox="0 0 128 128" width="46" height="46" aria-hidden="true" style="display:block;flex-shrink:0;border-radius:12px"><defs><linearGradient id="cloud-cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"></stop><stop offset="1" stop-color="#5b97f5"></stop></linearGradient><radialGradient id="cloud-glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b97f5" stop-opacity=".55"></stop><stop offset="1" stop-color="#5b97f5" stop-opacity="0"></stop></radialGradient><clipPath id="cloud-tc"><rect width="128" height="128" rx="30"></rect></clipPath></defs><rect width="128" height="128" rx="30" fill="#0e0e10"></rect><rect x=".5" y=".5" width="127" height="127" rx="29.5" fill="none" stroke="#2a2a30"></rect><g clip-path="url(#cloud-tc)"><circle cx="64" cy="66" r="54" fill="url(#cloud-glow)"></circle><g transform="translate(26,56) scale(1.3)" fill="#5b97f5" opacity="0.35"><circle cx="14" cy="20" r="11"></circle><circle cx="30" cy="12" r="15"></circle><circle cx="47" cy="20" r="10.5"></circle><rect x="3" y="20" width="55" height="11" rx="5.5"></rect></g><svg x="16" y="44" width="96" height="46.0" viewBox="308 291 920 441"><path fill-rule="evenodd" fill="#f3f3f5" d="M331 439 L554 438 L580 330 Q585 311 605 311 H854 Q872 311 880 328 L956 485 L1203 540 Q1212 543 1204 546 L978 551 L1015 630 H881 L951 712 H578 Q554 712 554 688 V510 L331 444 Q324 441 331 439 Z M584 386 L952 484 L571 440 Z M588 552 H637 C636 566 644 578 657 578 C670 578 679 566 678 552 H768 C761 581 722 601 679 601 C636 601 596 582 588 552 Z M793 552 H848 C847 566 856 578 868 578 C881 578 889 566 889 552 H960 C953 579 919 597 877 597 C836 597 802 579 793 552 Z M689 672 L773 627 L784 643 Z M792 643 L803 627 L887 672 Z"></path></svg></g></svg>
-          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: -.5px">Nubo Cloud</span><span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--mute)">AE · PREMIERE PRO · 1.7</span></div>
-          <span style="margin-left: auto; flex-shrink: 0; font-family: 'Geist Mono', monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--ink); background: var(--chip)">Bibliothèque</span>
-        </div>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--mute); max-width: 520px; min-height: 70px">Tout au même endroit : sons, vidéos, images et presets. Colle un lien YouTube, X, TikTok… : la vidéo ou le son arrive direct dans ta compo.</p>
-        <div style="position: relative; height: 340px; border-radius: 16px; overflow: hidden; background: #0c0c0e; border: 1px solid rgba(255,255,255,.07)">
-          <img src="assets/card-cloud.png" alt="Aperçu de Nubo Cloud" loading="lazy" style="position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 14px); object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0">
-          
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
-          <button onClick="{{openLibrary}}" style="flex: 1 1 200px; height: 46px; border-radius: 12px; background: var(--btn); color: var(--btnInk); font-size: 14px; font-weight: 600; font-family: inherit; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8-1v8H3zM13 3.7 21 3v9h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-1z" fill="currentColor"></path></svg>Cloud pour Windows</button>
-          <span style="flex: 1 1 200px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--mute)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"></path></svg>macOS · bientôt</span>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 7px"><i style="width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: none"></i></span><span style="display: inline-flex; align-items: center; gap: 6px">AE et Premiere 2022 → 27</span> <span style="display: inline-flex; align-items: center; gap: 6px">Couleurs auto</span></div>
-      </article>
-      <article class="lift rv" data-d="0.16" style="min-width: 0; border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; align-items: center; gap: 14px">
-          <svg viewBox="0 0 128 128" width="46" height="46" aria-hidden="true" style="display:block;flex-shrink:0;border-radius:12px"><defs><linearGradient id="kit-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d6ff"></stop><stop offset="1" stop-color="#3f7cf0"></stop></linearGradient><linearGradient id="kit-vio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3a6ff"></stop><stop offset="1" stop-color="#6a45f0"></stop></linearGradient><filter id="kit-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter></defs><rect width="128" height="128" rx="30" fill="#f3f3f5"></rect><svg x="14" y="48" width="100" height="47.9" viewBox="308 291 920 441"><path fill-rule="evenodd" fill="#0e0e10" d="M331 439 L554 438 L580 330 Q585 311 605 311 H854 Q872 311 880 328 L956 485 L1203 540 Q1212 543 1204 546 L978 551 L1015 630 H881 L951 712 H578 Q554 712 554 688 V510 L331 444 Q324 441 331 439 Z M584 386 L952 484 L571 440 Z M588 552 H637 C636 566 644 578 657 578 C670 578 679 566 678 552 H768 C761 581 722 601 679 601 C636 601 596 582 588 552 Z M793 552 H848 C847 566 856 578 868 578 C881 578 889 566 889 552 H960 C953 579 919 597 877 597 C836 597 802 579 793 552 Z M689 672 L773 627 L784 643 Z M792 643 L803 627 L887 672 Z"></path></svg><path d="M102 10 L90 30 H100 L94 46 L110 24 H100 Z" fill="#ffc53d" stroke="#0e0e10" stroke-width="2.5" stroke-linejoin="round"></path></svg>
-          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: -.5px">Nubo Kit</span><span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--mute)">PANNEAU AFTER EFFECTS · 1.1</span></div>
-          <span style="margin-left: auto; flex-shrink: 0; font-family: 'Geist Mono', monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--ink); background: var(--chip)">Compact</span>
-        </div>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--mute); max-width: 520px; min-height: 70px">Easing, ancre, aligner, décaler et 20 outils en un clic, dans un panneau compact à ranger près de ta timeline.</p>
-        <div style="position: relative; height: 340px; border-radius: 16px; overflow: hidden; background: #0c0c0e; border: 1px solid rgba(255,255,255,.07)">
-          <img src="assets/card-kit.png" alt="Aperçu de Nubo Kit" loading="lazy" style="position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 14px); object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0">
-          
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
-          <button onClick="{{openTools}}" style="flex: 1 1 200px; height: 46px; border-radius: 12px; background: var(--btn); color: var(--btnInk); font-size: 14px; font-weight: 600; font-family: inherit; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8-1v8H3zM13 3.7 21 3v9h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-1z" fill="currentColor"></path></svg>Kit pour Windows</button>
-          <span style="flex: 1 1 200px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--mute)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"></path></svg>macOS · bientôt</span>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 7px"><i style="width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: none"></i></span><span style="display: inline-flex; align-items: center; gap: 6px">After Effects 2022 → 27</span> <span style="display: inline-flex; align-items: center; gap: 6px">20 outils en un clic</span></div>
-      </article>
-    
-      <article class="lift rv" id="nubo4k" data-span="1" data-d="0.24" style="grid-column: 1 / -1; min-width: 0; border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; align-items: center; gap: 14px">
-          <svg viewBox="0 0 128 128" width="46" height="46" aria-hidden="true" style="display:block;flex-shrink:0;border-radius:12px"><rect width="128" height="128" rx="30" fill="#0e0e10"/><rect x=".5" y=".5" width="127" height="127" rx="29.5" fill="none" stroke="#2a2a30"/><path fill="#f3f3f5" d="M38 84a20 20 0 0 1-2.5-39.8A26 26 0 0 1 87 40a22 22 0 0 1 3 44z"/><path fill="#0e0e10" d="M60.535000000000004 55.5V72.0H56.025000000000006V57.502H57.411L48.831 66.984L48.809000000000005 65.554H63.175V68.92H45.487V65.708L54.771 55.5ZM65.441 72.0V55.5H69.973V68.37L68.763 67.424L78.113 55.5H82.931L69.555 72.0ZM73.31700000000001 64.124 76.661 61.352000000000004 83.15100000000001 72.0H77.981Z"/><path d="M64 90v16M56 99l8 8 8-8" stroke="#3fbf6a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: -.5px">Nubo 4K</span><span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--mute)">LOGICIEL WINDOWS · 1.7</span></div>
-          <span style="margin-left: auto; flex-shrink: 0; font-family: 'Geist Mono', monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--ink); background: var(--chip)">6,99 € · à vie</span>
-        </div>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--mute); max-width: 520px; min-height: 70px">Colle un lien YouTube, X, TikTok, Instagram… La vidéo arrive en 4K, prête pour After Effects et Premiere. Ou juste le son, en WAV ou MP3.</p>
-        <div style="position: relative; height: 420px; border-radius: 16px; overflow: hidden; background: #0c0c0e; border: 1px solid rgba(255,255,255,.07)">
-          <img src="assets/shot-4k.png" alt="Aperçu de Nubo 4K" loading="lazy" style="position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 14px); object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0">
-          
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
-          <a href="https://buy.stripe.com/test_fZu8wOeKh2U88Kx6cSabK00" target="_blank" rel="noopener" style="flex: 1 1 200px; height: 46px; border-radius: 12px; background: var(--btn); color: var(--btnInk); font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 9px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8-1v8H3zM13 3.7 21 3v9h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-1z" fill="currentColor"></path></svg>Acheter · 6,99 €</a>
-          <span style="flex: 1 1 200px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--mute)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"></path></svg>macOS · bientôt</span>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 7px"><i style="width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: none"></i></span><span style="display: inline-flex; align-items: center; gap: 6px">Windows 10 et 11</span> <span style="display: inline-flex; align-items: center; gap: 6px">Une fois, à vie, mises à jour incluses</span></div>
-      </article>
-    
-    </section>
-
-    <!-- installer, apprendre -->
-    <section class="rv" id="installer" style="padding: 120px 0 0; display: flex; flex-direction: column; gap: 24px">
-      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; color: var(--mute)">PRISE EN MAIN</span>
-      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -1.2px">Installe, apprends,<br>regarde ce qui change.</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-        <div style="border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .1em; color: var(--mute)">NOUVEAU DANS 1.0</span>
-          <span style="font-size: 13.5px">· Hover Float, Neon Flicker</span>
-          <span style="font-size: 13.5px">· Price Roller</span>
-          <span style="font-size: 13.5px">· Réglages gardés par effet</span>
-          <a href="#changelog" style="margin-top: auto; font-size: 13px; font-weight: 600; text-decoration: none">Tout voir →</a>
-        </div>
-        <div style="border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 8px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>
-          <b style="font-family: Unbounded, sans-serif; font-size: 16px">Installer</b>
-          <span style="font-size: 13.5px; color: var(--mute)">Pas à pas, deux minutes.</span>
-          <a href="install.html" style="margin-top: auto; font-size: 13px; font-weight: 600; text-decoration: none">Ouvrir →</a>
-        </div>
-        <div id="guide" style="border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 8px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2"></path></svg>
-          <b style="font-family: Unbounded, sans-serif; font-size: 16px">Guide</b>
-          <span style="font-size: 13.5px; color: var(--mute)">Chaque effet, en vidéo de 10 secondes.</span>
-          <a href="#guide-page" style="margin-top: auto; font-size: 13px; font-weight: 600; text-decoration: none">Ouvrir le guide →</a>
-        </div>
-        <div style="border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 8px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>
-          <b style="font-family: Unbounded, sans-serif; font-size: 16px">Nouveautés</b>
-          <span style="font-size: 13.5px; color: var(--mute)">Toutes les versions, de 1.0 à aujourd’hui.</span>
-          <a href="#changelog" style="margin-top: auto; font-size: 13px; font-weight: 600; text-decoration: none">Voir la liste →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Nubo Cloud en détail -->
-    <section class="rv" id="library" style="margin-top: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px">
-        <span style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--mute)"><svg viewBox="0 0 128 128" width="26" height="26" aria-hidden="true" style="display:block;flex-shrink:0;border-radius:7px"><defs><linearGradient id="ecloud-cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"></stop><stop offset="1" stop-color="#5b97f5"></stop></linearGradient><radialGradient id="ecloud-glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b97f5" stop-opacity=".55"></stop><stop offset="1" stop-color="#5b97f5" stop-opacity="0"></stop></radialGradient><clipPath id="ecloud-tc"><rect width="128" height="128" rx="30"></rect></clipPath></defs><rect width="128" height="128" rx="30" fill="#0e0e10"></rect><rect x=".5" y=".5" width="127" height="127" rx="29.5" fill="none" stroke="#2a2a30"></rect><g clip-path="url(#ecloud-tc)"><circle cx="64" cy="66" r="54" fill="url(#ecloud-glow)"></circle><g transform="translate(26,56) scale(1.3)" fill="#5b97f5" opacity="0.35"><circle cx="14" cy="20" r="11"></circle><circle cx="30" cy="12" r="15"></circle><circle cx="47" cy="20" r="10.5"></circle><rect x="3" y="20" width="55" height="11" rx="5.5"></rect></g><svg x="16" y="44" width="96" height="46.0" viewBox="308 291 920 441"><path fill-rule="evenodd" fill="#f3f3f5" d="M331 439 L554 438 L580 330 Q585 311 605 311 H854 Q872 311 880 328 L956 485 L1203 540 Q1212 543 1204 546 L978 551 L1015 630 H881 L951 712 H578 Q554 712 554 688 V510 L331 444 Q324 441 331 439 Z M584 386 L952 484 L571 440 Z M588 552 H637 C636 566 644 578 657 578 C670 578 679 566 678 552 H768 C761 581 722 601 679 601 C636 601 596 582 588 552 Z M793 552 H848 C847 566 856 578 868 578 C881 578 889 566 889 552 H960 C953 579 919 597 877 597 C836 597 802 579 793 552 Z M689 672 L773 627 L784 643 Z M792 643 L803 627 L887 672 Z"></path></svg></g></svg>NUBO CLOUD</span>
-        <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.08; letter-spacing: -1px">Ta bibliothèque,<br><span style="font-weight: 500; color: var(--mute)">dans ta timeline.</span></h2>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
-          <span>· Aperçu de tous les formats vidéo et forme d’onde des sons</span>
-          <span>· Tu choisis le passage avec I et O avant de l’ajouter</span>
-          <span>· Rangement automatique : musique, effets sonores, vidéos</span>
-          <span>· Colle un lien : vidéo en MP4 ou son en WAV, prêt à poser</span>
-          <span>· Tes presets : crée, enregistre, et retrouve ceux déjà faits ou téléchargés</span>
-        </div>
-      </div>
-      <div style="flex: 1 1 360px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 14px; border: 1px solid var(--line); overflow: hidden"><img src="assets/card-cloud.png" alt="Nubo Cloud dans After Effects" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-    </section>
-
-    <!-- bientôt -->
-    <section class="rv" style="margin-top: 16px; border-radius: 22px; border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-      <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--mute)">● BIENTÔT</span>
-        <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 32px); letter-spacing: -1px">Rim Light</h2>
-        <p style="margin: 0; color: var(--mute); font-size: 14px">Le prochain plugin de la gamme : un liseré de lumière sur tes calques, en un clic.</p>
-      </div>
-      <a href="#newsletter" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line2); font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Être prévenu·e</a>
-    </section>
-
-    <!-- FAQ -->
-    <section class="rv" id="faq" style="padding: 120px 0 0; display: flex; flex-direction: column; gap: 20px">
-      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; color: var(--mute)">FAQ</span>
-      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); letter-spacing: -1.2px">Questions.</h2>
-      <div style="border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 6px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 28px">
-        <div class="qa" style="border-bottom: 1px solid var(--line); padding: 14px 0">
-          <button onClick="{{q0.toggle}}" aria-expanded="{{q0.open}}">Quelles versions d’After Effects ?<span class="pl" style="margin-left: auto; color: var(--mute); {{q0.icon}}">+</span></button>
-          <div class="ans" style="{{q0.rows}}"><div style="overflow: hidden"><p style="margin: 8px 0 0; font-size: 13.5px; color: var(--mute)">After Effects et Premiere Pro installés depuis Creative Cloud, versions 2022 à 27, sur Windows. macOS arrive bientôt.</p></div></div>
-        </div>
-        <div class="qa" style="border-bottom: 1px solid var(--line); padding: 14px 0">
-          <button onClick="{{q1.toggle}}" aria-expanded="{{q1.open}}">Est-ce que ça collecte des données ?<span class="pl" style="margin-left: auto; color: var(--mute); {{q1.icon}}">+</span></button>
-          <div class="ans" style="{{q1.rows}}"><div style="overflow: hidden"><p style="margin: 8px 0 0; font-size: 13.5px; color: var(--mute)">Non. Seule ta clé de licence est vérifiée.</p></div></div>
-        </div>
-        <div class="qa" style="border-bottom: 1px solid var(--line); padding: 14px 0">
-          <button onClick="{{q2.toggle}}" aria-expanded="{{q2.open}}">Mes projets s’ouvrent sans le plugin ?<span class="pl" style="margin-left: auto; color: var(--mute); {{q2.icon}}">+</span></button>
-          <div class="ans" style="{{q2.rows}}"><div style="overflow: hidden"><p style="margin: 8px 0 0; font-size: 13.5px; color: var(--mute)">Oui : tout est fait d’images clés, d’expressions et d’effets d’After Effects.</p></div></div>
-        </div>
-        <div class="qa" style="border-bottom: 1px solid var(--line); padding: 14px 0">
-          <button onClick="{{q3.toggle}}" aria-expanded="{{q3.open}}">Ça marche dans Premiere Pro ?<span class="pl" style="margin-left: auto; color: var(--mute); {{q3.icon}}">+</span></button>
-          <div class="ans" style="{{q3.rows}}"><div style="overflow: hidden"><p style="margin: 8px 0 0; font-size: 13.5px; color: var(--mute)">Nubo Cloud oui, avec sa version Premiere Pro. Nubo Kit est pour After Effects.</p></div></div>
-        </div>
-        <div class="qa" style="border-bottom: 1px solid var(--line); padding: 14px 0">
-          <button onClick="{{q4.toggle}}" aria-expanded="{{q4.open}}">Sur combien d’ordinateurs ?<span class="pl" style="margin-left: auto; color: var(--mute); {{q4.icon}}">+</span></button>
-          <div class="ans" style="{{q4.rows}}"><div style="overflow: hidden"><p style="margin: 8px 0 0; font-size: 13.5px; color: var(--mute)">3 ordinateurs par licence.</p></div></div>
-        </div>
-        <div class="qa" style="border-bottom: 1px solid var(--line); padding: 14px 0">
-          <button onClick="{{q5.toggle}}" aria-expanded="{{q5.open}}">Comment te contacter ?<span class="pl" style="margin-left: auto; color: var(--mute); {{q5.icon}}">+</span></button>
-          <div class="ans" style="{{q5.rows}}"><div style="overflow: hidden"><p style="margin: 8px 0 0; font-size: 13.5px; color: var(--mute)">nubolabs.fr@gmail.com ou en message sur Instagram @bryvnn.vfx.</p></div></div>
-        </div>
-      </div>
-      <a href="#faq-page" style="font-size: 13px; font-weight: 600; text-decoration: none">Toutes les questions →</a>
-    </section>
-
-    <!-- appel final -->
-    <section class="rv" style="padding: 140px 0 100px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
-      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(36px, 5.4vw, 58px); line-height: 1.02; letter-spacing: -2px">Trois outils.<br><span style="font-weight: 500; color: var(--mute)">Un seul style.</span></h2>
-      <button onClick="{{openLibrary}}" style="height: 44px; padding: 0 18px; border-radius: 11px; background: var(--btn); color: var(--btnInk); font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; border: 0; cursor: pointer; font-family: inherit">Choisir mon téléchargement</button>
-    </section>
-  </main>
-
-  <footer style="position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 24px 24px 0; border-top: 1px solid var(--line)">
-    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 12.5px; color: var(--mute)">
-      <span style="display: flex; align-items: center; gap: 8px; color: var(--ink)"><svg width="29" height="14" style="fill: var(--ink)" aria-hidden="true"><use href="#nmark"></use></svg><b style="font-family: Unbounded, sans-serif; font-size: 13px">Nubo Labs</b></span>
-      <a href="#library" style="text-decoration: none">Cloud</a><a href="install.html" style="text-decoration: none">Installer</a><a href="#faq" style="text-decoration: none">FAQ</a><a href="#mentions" onClick="{{openLegal}}" style="text-decoration: none">Mentions légales</a><a href="#cgv" style="text-decoration: none">CGV</a>
-      <span style="margin-left: auto; font-size: 11.5px">© 2026 Nubo Labs · Plugins pour After Effects et Premiere Pro</span>
+  <section id="tools" class="sec">
+    <div class="mono rv">All tools</div>
+    <h2 class="disp split">Everything Nubo Labs <span class="soft">makes.</span></h2>
+    <div class="list rv">
+      <div class="li"><img src="assets/hub-logo.png" alt=""><div class="t"><b>Nubo Hub</b><span>Installs and updates everything below.</span></div><div class="tags"><span class="chip">Windows</span><span class="chip">Free</span></div><a class="btn" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar">Download</a></div>
+      <div class="li"><img src="assets/icons/n4k.png" alt=""><div class="t"><b>Nubo 4K</b><span>4K video and sound from a link. AI vocal remover.</span></div><div class="tags"><span class="chip">Windows</span><span class="chip">€6.99</span></div><a class="btn" href="https://buy.stripe.com/test_fZu8wOeKh2U88Kx6cSabK00" target="_blank" rel="noopener">Buy</a></div>
+      <div class="li"><img src="assets/icons/cloud.png" alt=""><div class="t"><b>Nubo Cloud</b><span>Your asset library, inside your timeline.</span></div><div class="tags"><span class="chip">Ae</span><span class="chip">Pr</span><span class="chip">Free</span></div><a class="btn ghost" href="telechargements/NuboCloud_AfterEffects.zip">Ae .zip</a><a class="btn ghost" href="telechargements/NuboCloud_Premiere.zip">Pr .zip</a></div>
+      <div class="li"><img src="assets/icons/kit.png" alt=""><div class="t"><b>Nubo Kit</b><span>Easing, anchor, align and 20 tools in one click.</span></div><div class="tags"><span class="chip">Ae</span><span class="chip">Free</span></div><a class="btn ghost" href="telechargements/NuboKit.zip">.zip</a></div>
+      <div class="li"><img src="assets/icons/rig.png" alt=""><div class="t"><b>Nubo Rig</b><span>Simple puppet rig, loops and 2.5D depth. Beta.</span></div><div class="tags"><span class="chip">Ae</span><span class="chip">New</span></div><a class="btn ghost" href="#hub">In Nubo Hub</a></div>
     </div>
-    <div aria-hidden="true" style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(80px, 15vw, 200px); line-height: .9; letter-spacing: -6px; color: var(--ghost); padding-top: 24px; white-space: nowrap; margin-bottom: -28px">Nubo Labs</div>
-  </footer>
+  </section>
 
-  <!-- mentions légales -->
-  <sc-if value="{{legalOpen}}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{closeLegal}}" style="position: fixed; inset: 0; z-index: 20; background: var(--veil); backdrop-filter: blur(8px); animation: fadeIn .25s ease; display: flex; justify-content: center; align-items: flex-start; padding: 110px 16px 16px">
-      <div id="mentions" role="dialog" aria-modal="true" aria-label="Mentions légales" onClick="{{stop}}" style="width: min(460px, 100%); border-radius: 18px; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .25); padding: 22px; display: flex; flex-direction: column; gap: 12px; animation: modalIn .35s cubic-bezier(.2, .9, .3, 1.1); color: var(--ink)">
-        <div style="display: flex; align-items: center"><div style="flex: 1; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">Mentions légales</div><button onClick="{{closeLegal}}" aria-label="Fermer" style="all: unset; cursor: pointer; color: var(--mute); font-size: 18px">×</button></div>
-        <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--mute)"><b style="color: var(--ink)">Éditeur</b> : Nubo Labs, par bryvn.vfx.<br>Contact : nubolabs.fr@gmail.com.</p>
-        <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--mute)"><b style="color: var(--ink)">Hébergement</b> : Cloudflare, Inc. (San Francisco, États-Unis) · cloudflare.com.</p>
-        <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--mute)"><b style="color: var(--ink)">Marques</b> : Nubo Labs n’est pas affilié à Adobe. After Effects et Premiere Pro sont des marques d’Adobe.</p>
-        <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--mute)"><b style="color: var(--ink)">Téléchargement par lien</b> : chaque utilisateur est responsable du respect des droits des vidéos et sons qu’il télécharge.</p>
-      </div>
+  <section class="sec">
+    <div class="mono rv">Help</div>
+    <h2 class="disp split">Install it, <span class="soft">and ask us anything.</span></h2>
+    <div class="help">
+      <a class="rv" href="install.html"><b>Install</b><span>Step by step, with pictures.</span><i>Open →</i></a>
+      <a class="rv" style="--d:.08s" href="mailto:nubolabs.fr@gmail.com"><b>A bug? An idea?</b><span>nubolabs.fr@gmail.com</span><i>Write to us →</i></a>
+      <a class="rv" style="--d:.16s" href="https://www.instagram.com/bryvnn.vfx/" target="_blank" rel="noopener"><b>Instagram</b><span>Videos, news and tips: @bryvnn.vfx</span><i>Follow →</i></a>
     </div>
-  </sc-if>
+  </section>
 
-  <!-- fenêtre de téléchargement -->
-  <sc-if value="{{modalOpen}}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{closeBg}}" style="position: fixed; inset: 0; z-index: 20; background: var(--veil); backdrop-filter: blur(8px); animation: fadeIn .25s ease; display: flex; justify-content: center; align-items: flex-start; padding: 110px 16px 16px">
-      <div role="dialog" aria-modal="true" aria-label="{{mTitle}}" onClick="{{stop}}" style="width: min(400px, 100%); border-radius: 18px; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .25); padding: 20px; display: flex; flex-direction: column; gap: 14px; animation: modalIn .35s cubic-bezier(.2, .9, .3, 1.1)">
-        <div style="display: flex; align-items: flex-start; gap: 10px">
-          <div style="flex: 1"><div style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">{{mTitle}}</div><div style="font-size: 12.5px; color: var(--mute)">Choisis ton logiciel et ta version : le bon fichier se télécharge.</div></div>
-          <button onClick="{{close}}" aria-label="Fermer" style="width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--btn); color: var(--btnInk); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10" stroke="currentColor" stroke-width="1.8"></path></svg></button>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
-          <sc-for list="{{products}}" as="o" hint-placeholder-count="2">
-            <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}"><b style="font-size: 12px">{{o.label}}</b><span style="font-size: 10.5px; opacity: .7">{{o.sub}}</span></button>
-          </sc-for>
-        </div>
-        <div style="display: flex; gap: 6px">
-          <span style="height: 30px; padding: 0 12px; border-radius: 8px; background: var(--btn); color: var(--btnInk); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Windows</span>
-          <span style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--mute); font-size: 12px; display: inline-flex; align-items: center">macOS · bientôt</span>
-        </div>
-        <div style="font-size: 12px; color: var(--mute)">Ta version de {{appName}}</div>
-        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-          <sc-for list="{{versions}}" as="v" hint-placeholder-count="6">
-            <button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="{{v.style}}">{{v.label}}</button>
-          </sc-for>
-        </div>
-        <div style="border-radius: 10px; border: 1px solid var(--line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45"><b>{{appName}} {{verName}}</b> : compatible. Installé depuis Creative Cloud, versions 2022 à 27.</div>
-        <a href="{{fileHref}}" download style="height: 42px; border-radius: 11px; background: var(--btn); color: var(--btnInk); font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>Télécharger {{fileName}}</a>
-        <p style="margin: 0; font-size: 11.5px; color: var(--mute)">Pas sûr de ta version ? Dans {{appName}}, ouvre Aide › À propos : l’année est écrite en haut.</p>
-      </div>
-    </div>
-  </sc-if>
+  <section id="faq" class="sec">
+    <div class="mono rv">FAQ</div>
+    <h2 class="disp split">Questions.</h2>
+    <div class="faq" id="faqs"></div>
+  </section>
+
+  <section class="cta">
+    <h2 class="disp split">One app. <span class="soft">Every tool.</span></h2>
+    <div class="rv" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar"><svg class="win"><use href="#win"/></svg>Download Nubo Hub</a><a class="btn ghost" href="#tools">See all tools</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="r"><b style="font-family:Unbounded,sans-serif;font-size:13px;color:var(--ink)">Nubo Labs</b><a href="#tools">Tools</a><a href="install.html">Install</a><a href="#faq">FAQ</a><a href="#legal" id="legalBtn">Legal</a><a href="mailto:nubolabs.fr@gmail.com">Contact</a><span style="margin-left:auto">© 2026 Nubo Labs · Not affiliated with Adobe</span></div>
+  <div class="big" aria-hidden="true">Nubo Labs</div>
+</footer>
 </div>
-</template>
+
+<div class="modal" id="legal"><div>
+  <div style="display:flex;align-items:center"><b class="disp" style="flex:1;font-size:20px">Legal</b><button id="legalX" style="all:unset;cursor:pointer;color:var(--mute);font-size:20px" aria-label="Close">×</button></div>
+  <p><b>Publisher</b>: Nubo Labs, by bryvn.vfx. Contact: nubolabs.fr@gmail.com</p>
+  <p><b>Hosting</b>: Cloudflare, Inc. (San Francisco, USA) · cloudflare.com</p>
+  <p><b>Trademarks</b>: Nubo Labs is not affiliated with Adobe. After Effects and Premiere Pro are trademarks of Adobe.</p>
+  <p><b>Downloads from links</b>: each user is responsible for respecting the rights of the videos and sounds they download.</p>
+</div></div>
+
 <script>
+(() => {
+  // FAQ
+  const Q = [
+    ['Which versions are supported?', 'After Effects and Premiere Pro 2022 to 2027, installed from Creative Cloud, on Windows. macOS is coming.'],
+    ['Do you collect my data?', 'No. Nothing personal is collected. Only your Nubo 4K license key is checked.'],
+    ['Is Nubo Hub free?', 'Yes. Nubo Hub, Nubo Cloud, Nubo Kit and Nubo Rig are free. Only Nubo 4K is paid: €6.99 once, for life.'],
+    ['Does it work with Premiere Pro?', 'Nubo Cloud does, with its Premiere Pro version. Nubo Kit and Nubo Rig are for After Effects.'],
+    ['How many computers per license?', 'Nubo 4K: 3 computers per license.'],
+    ['Why does Windows show a warning?', 'Nubo Labs is still young and doesn’t have a Microsoft certificate yet. Click “More info”, then “Run anyway”. The apps are safe.']
+  ];
+  const fq = document.getElementById('faqs');
+  fq.innerHTML = Q.map(([q, a], i) => `<div class="q rv" style="--d:${(i % 2) * .06}s"><button><span>${q}</span><i>+</i></button><div class="a"><div><p>${a}</p></div></div></div>`).join('');
+  fq.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.parentNode.classList.toggle('open'); });
 
-// Mini moteur de rendu (remplace celui de la maquette) : {{valeurs}}, <sc-for>, <sc-if>, onClick.
-class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setState(patch, cb) { this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch); render(); if (cb) cb(); } }
-const TPL = document.getElementById('tpl').content, ROOT = document.getElementById('root'), H = new Map(); let hid = 0, comp;
-const get = (expr, sc) => { expr = expr.trim(); if (expr === 'true') return true; if (expr === 'false') return false; return expr.split('.').reduce((o, k) => (o == null ? undefined : o[k]), sc); };
-const interp = (s, sc) => { const m = s.match(/^\{\{([^}]+)\}\}$/); if (m) return get(m[1], sc); return s.replace(/\{\{([^}]+)\}\}/g, (_, e) => { const v = get(e, sc); return v == null ? '' : String(v); }); };
-function build(node, sc, out) {
-  for (const n of node.childNodes) {
-    if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.data.includes('{{') ? String(interp(n.data, sc) ?? '') : n.data)); continue; }
-    if (n.nodeType !== 1) continue;
-    const tag = n.localName;
-    if (tag === 'sc-for') { const list = get(n.getAttribute('list').replace(/[{}]/g, ''), sc) || [], as = n.getAttribute('as'); list.forEach((it) => build(n, Object.assign(Object.create(sc), { [as]: it }), out)); continue; }
-    if (tag === 'sc-if') { if (get(n.getAttribute('value').replace(/[{}]/g, ''), sc)) build(n, sc, out); continue; }
-    const el = n.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(n.namespaceURI, n.tagName) : document.createElement(n.tagName);
-    for (const a of n.attributes) {
-      if (a.name.startsWith('hint-')) continue;
-      if (/^on[a-z]+$/i.test(a.name)) { const fn = interp(a.value, sc); if (typeof fn === 'function') { const id = 'h' + (++hid); H.set(id, fn); el.setAttribute('data-on-' + a.name.slice(2).toLowerCase(), id); } continue; }
-      const v = a.value.includes('{{') ? interp(a.value, sc) : a.value;
-      if (v === false || v == null) continue;
-      el.setAttribute(a.name, v === true ? '' : String(v));
-    }
-    build(n.localName === 'template' ? n.content : n, sc, el);
-    out.appendChild(el);
-  }
-}
-// met à jour la page sans tout recréer (garde les animations déjà jouées)
-function morph(a, b) {
-  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
-  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
-  if (a.nodeType !== 1) return;
-  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
-  for (const at of b.attributes) {
-    let v = at.value;
-    if (at.name === 'class' && a.classList.contains('in') && !b.classList.contains('in')) v += ' in';
-    if (at.name === 'style' && a.closest && a.closest('.bgfx') && a.parentNode && a.parentNode.classList && a.parentNode.classList.contains('bgfx')) continue;
-    if (a.getAttribute(at.name) !== v) a.setAttribute(at.name, v);
-  }
-  const ac = [...a.childNodes], bc = [...b.childNodes];
-  bc.forEach((c, i) => { if (ac[i]) morph(ac[i], c); else a.appendChild(c); });
-  for (let i = bc.length; i < ac.length; i++) ac[i].remove();
-}
-function render() {
-  H.clear(); hid = 0;
-  const frag = document.createElement('div'); frag.id = 'root'; build(TPL, comp.renderVals(), frag);
-  if (!ROOT.firstChild) { while (frag.firstChild) ROOT.appendChild(frag.firstChild); return; }
-  morph(ROOT, frag);
-}
-['click', 'input', 'change'].forEach((t) => document.addEventListener(t, (ev) => {
-  let el = ev.target;
-  while (el && el !== document) { const id = el.getAttribute && el.getAttribute('data-on-' + t); if (id && H.has(id)) { H.get(id)(ev); if (ev.cancelBubble) break; } el = el.parentNode; }
-}));
+  // theme
+  const th = document.getElementById('theme');
+  try { if (localStorage.getItem('nubo-theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  th.onclick = () => { const l = document.documentElement.classList.toggle('light'); try { localStorage.setItem('nubo-theme', l ? 'light' : 'dark'); } catch (e) {} };
 
+  // legal
+  const lg = document.getElementById('legal');
+  document.getElementById('legalBtn').onclick = (e) => { e.preventDefault(); lg.classList.add('open'); };
+  lg.onclick = (e) => { if (e.target === lg || e.target.id === 'legalX') lg.classList.remove('open'); };
 
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { dark: null, modal: null, app: 'ae', ver: '2027', faq: {}, legal: false }; }
-  // défilement doux : la page glisse et ralentit au lieu de s'arrêter net
-  componentDidMount() {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    const se = document.scrollingElement || document.documentElement;
-    let target = se.scrollTop, cur = target, raf = 0, mine = false, last = 0;
-    const max = () => Math.max(0, se.scrollHeight - window.innerHeight);
-    const tick = (t) => {
-      const dt = last ? Math.min(64, t - last) : 16.7; last = t;
-      cur += (target - cur) * (1 - Math.pow(1 - 0.11, dt / 16.7));
-      if (Math.abs(target - cur) < 0.5) cur = target;
-      mine = true; se.scrollTop = cur;
-      raf = cur === target ? (last = 0) : requestAnimationFrame(tick);
-    };
-    const go = (to) => { if (!raf) cur = se.scrollTop; target = Math.min(max(), Math.max(0, to)); if (!raf) raf = requestAnimationFrame(tick); };
-    const onWheel = (e) => {
-      if (e.ctrlKey || this.state.modal || max() < 2) return;
-      e.preventDefault();
-      go((raf ? target : se.scrollTop) + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1));
-    };
-    const onScroll = () => { if (mine) { mine = false; return; } if (!raf) target = cur = se.scrollTop; };
-    const onClick = (e) => {
-      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-      if (!a || max() < 2) return;
-      const id = a.getAttribute('href').slice(1);
-      const el = id === 'top' ? document.body : document.getElementById(id);
-      if (!el) return;
-      e.preventDefault();
-      go(id === 'top' ? 0 : se.scrollTop + el.getBoundingClientRect().top - 80);
-    };
-    // fond qui glisse moins vite que la page
-    const layers = Array.from(document.querySelectorAll('.bgfx i'));
-    const para = () => { const y = se.scrollTop; layers.forEach((el) => { el.style.transform = 'translate3d(0,' + (-y * parseFloat(el.dataset.sp || 0)) + 'px,0)'; }); };
-    const shots = Array.from(document.querySelectorAll('article img[loading="lazy"]'));
-    const drift = () => { const h = window.innerHeight; shots.forEach((el) => { const r = el.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) return; const k = (r.top + r.height / 2 - h / 2) / h; el.style.transform = 'translate3d(0,' + (k * -18).toFixed(1) + 'px,0) scale(1.04)'; }); };
-    const onFrame = () => { para(); drift(); };
-    window.addEventListener('scroll', onFrame, { passive: true }); para(); drift();
-    // apparition des blocs quand ils entrent à l'écran
-    let io = null;
-    const rv = Array.from(document.querySelectorAll('.rv'));
-    rv.forEach((el) => { if (el.dataset.d) el.style.setProperty('--d', el.dataset.d + 's'); });
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      rv.forEach((el) => io.observe(el));
-    } else rv.forEach((el) => el.classList.add('in'));
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('click', onClick);
-    this._smooth = () => { cancelAnimationFrame(raf); window.removeEventListener('wheel', onWheel); window.removeEventListener('scroll', onScroll); document.removeEventListener('click', onClick); window.removeEventListener('scroll', onFrame); if (io) io.disconnect(); };
-  }
-  componentWillUnmount() { if (this._smooth) this._smooth(); }
-  // bascule du thème : un cercle part du bouton et recouvre la page
-  switchTheme(dark, ev) {
-    const cur = this.state.dark ?? this.props.dark ?? true;
-    if (dark === cur) return;
-    const doc = typeof document !== 'undefined' ? document : null;
-    if (!doc || !doc.startViewTransition || !ev) { this.setState({ dark }); return; }
-    const x = ev.clientX, y = ev.clientY;
-    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const vt = doc.startViewTransition(() => new Promise((res) => this.setState({ dark }, res)));
-    vt.ready.then(() => doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 650, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
-  }
-  renderVals() {
-    const st = this.state;
-    const dark = st.dark ?? this.props.dark ?? true;
-    const T = dark
-      ? { bg: '#0b0b0c', grain: 'rgba(255,255,255,.035)', ink: '#ececee', mute: '#9a9aa1', card: 'rgba(22,22,25,.82)', line: 'rgba(255,255,255,.08)', line2: 'rgba(255,255,255,.2)', chip: 'rgba(255,255,255,.06)', glass: 'rgba(18,18,20,.72)', btn: '#f3f3f5', btnInk: '#0b0b0c', blob: 'rgba(255,255,255,.06)', ghost: 'rgba(255,255,255,.05)', veil: 'rgba(0,0,0,.45)', sheet: '#151518' }
-      : { bg: '#e7e6e3', grain: 'rgba(0,0,0,.055)', ink: '#121213', mute: '#5f5f66', card: 'rgba(242,241,238,.78)', line: 'rgba(0,0,0,.08)', line2: 'rgba(0,0,0,.22)', chip: 'rgba(0,0,0,.05)', glass: 'rgba(240,239,236,.72)', btn: '#121213', btnInk: '#f3f3f5', blob: 'rgba(0,0,0,.09)', ghost: 'rgba(0,0,0,.06)', veil: 'rgba(231,230,227,.55)', sheet: '#f1f0ed' };
-    const themeVars = Object.keys(T).map((k) => '--' + k + ': ' + T[k] + ';').join(' ');
-    const seg = (on) => 'width: 30px; height: 28px; border-radius: 7px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: var(--btn); color: var(--btnInk)' : 'background: transparent; color: var(--mute)');
-    const panelCards = [['Hover Float', 'float'], ['Glitch Teleport', 'glitch'], ['Elastic Bounce', ''], ['Elastic Pop', 'pop'], ['Wiggle', 'wig'], ['Bass Pulse', 'bass']]
-      .map(([name, anim]) => ({ name, anim, isText: !anim, isMark: !!anim }));
-    const wave = (seed) => Array.from({ length: 34 }, (_, i) => {
-      const h = 4 + Math.round(18 * Math.abs(Math.sin(i * 0.7 + seed) * Math.cos(i * 0.23 + seed * 2)));
-      return { style: 'flex: 0 0 2px; height: ' + h + 'px; border-radius: 1px; background: ' + (i < 14 ? '#f3f3f5' : '#4a4a52') };
+  // split headings into words that rise one after another
+  document.querySelectorAll('.split').forEach((h) => {
+    let n = 0;
+    const walk = (node) => [...node.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.data.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; } const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('i'); i.textContent = t; i.style.setProperty('--i', n++); w.append(i); f.append(w); });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1) walk(c);
     });
-    const tracks = [['Whoosh rapide', 'Effet sonore · 0:02', 1], ['Bass drop 128', 'Musique · 0:12', 2.3], ['Ambiance resto', 'Musique · 1:48', 4.1], ['Clic interface', 'Effet sonore · 0:01', 5.7]]
-      .map(([name, kind, s]) => ({ name, kind, bars: wave(s) }));
-    // fenêtre de téléchargement
-    const opt = (on) => 'text-align: left; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 1px; color: var(--ink); ' + (on ? 'background: var(--card); border: 1.5px solid var(--ink)' : 'background: transparent; border: 1px solid var(--line)');
-    const P = [
-      { id: 'library', app: 'ae', label: 'Nubo Cloud', sub: 'After Effects · 1.7.2' },
-      { id: 'library', app: 'pr', label: 'Nubo Cloud', sub: 'Premiere Pro · 1.7.1' },
-      { id: 'tools', app: 'ae', label: 'Nubo Kit', sub: 'After Effects · 1.1.2' }
-    ];
-    const chosen = P.find((o) => o.id === st.modal && o.app === st.app) || P[0];
-    const products = P.map((o) => ({ label: o.label, sub: o.sub, on: String(o === chosen), style: opt(o === chosen), pick: () => this.setState({ modal: o.id, app: o.app }) }));
-    const years = ['2027', '2026', '2025', '2024', '2023', '2022'];
-    const versions = years.map((y) => ({ label: y, on: String(y === st.ver), pick: () => this.setState({ ver: y }),
-      style: 'height: 36px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); ' + (y === st.ver ? 'background: var(--card); border: 1.5px solid var(--ink)' : 'background: transparent; border: 1px solid var(--line)') }));
-    const appName = chosen.app === 'pr' ? 'Premiere Pro' : 'After Effects';
-    const fileName = (chosen.id === 'effect' ? 'NuboMotion' : chosen.id === 'tools' ? 'NuboKit' : chosen.app === 'pr' ? 'NuboCloud_Premiere' : 'NuboCloud_AfterEffects') + '.zip';
-    // questions qui s'ouvrent en douceur
-    const q = {};
-    for (let i = 0; i < 6; i++) {
-      const open = !!st.faq[i];
-      q['q' + i] = { open: String(open), rows: 'grid-template-rows: ' + (open ? '1fr' : '0fr'), icon: 'transform: rotate(' + (open ? 45 : 0) + 'deg)', toggle: () => this.setState({ faq: { ...st.faq, [i]: !open } }) };
+    walk(h);
+  });
+
+  // reveal on screen
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  document.querySelectorAll('.rv,.split').forEach((el) => io.observe(el));
+
+  // smooth scroll (wheel + anchor links), time-based so it feels the same on every screen
+  const se = document.scrollingElement;
+  let target = se.scrollTop, cur = target, raf = 0, last = 0, mine = false;
+  const max = () => Math.max(0, se.scrollHeight - innerHeight);
+  const tick = (t) => {
+    const dt = last ? Math.min(64, t - last) : 16.7; last = t;
+    cur += (target - cur) * (1 - Math.pow(1 - .11, dt / 16.7));
+    if (Math.abs(target - cur) < .5) cur = target;
+    mine = true; se.scrollTop = cur;
+    if (cur === target) { raf = 0; last = 0; } else raf = requestAnimationFrame(tick);
+  };
+  const go = (to) => { if (!raf) cur = se.scrollTop; target = Math.min(max(), Math.max(0, to)); if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('wheel', (e) => { if (e.ctrlKey || lg.classList.contains('open')) return; e.preventDefault(); go((raf ? target : se.scrollTop) + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)); }, { passive: false });
+  addEventListener('scroll', () => { if (mine) { mine = false; } else if (!raf) target = cur = se.scrollTop; frame(); }, { passive: true });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'legalBtn') return; const id = a.getAttribute('href').slice(1), el = id === 'top' ? null : document.getElementById(id); if (id !== 'top' && !el) return; e.preventDefault(); go(el ? se.scrollTop + el.getBoundingClientRect().top - 90 : 0); });
+
+  // nav: reading progress + pill on the section you are in; screenshots drift a little
+  const prog = document.getElementById('prog'), pill = document.getElementById('pill'), glow = document.getElementById('glow');
+  const links = [...document.querySelectorAll('#links a[href^="#"]')], secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  const shots = [...document.querySelectorAll('.shot img')];
+  let lastOn = null;
+  function frame() {
+    const y = se.scrollTop, m = max();
+    prog.style.transform = `scaleX(${m ? y / m : 0})`;
+    glow.style.transform = `translate3d(0,${-y * .15}px,0)`;
+    let on = null; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .45) on = links[i]; });
+    if (on !== lastOn) {
+      links.forEach((a) => a.classList.toggle('on', a === on)); lastOn = on;
+      if (on) { pill.style.opacity = 1; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = `translateX(${on.offsetLeft}px)`; } else pill.style.opacity = 0;
     }
-    return {
-      themeVars, panelCards, tracks, ...q,
-      lightOn: String(!dark), darkOn: String(dark), lightStyle: seg(!dark), darkStyle: seg(dark),
-      setLight: (ev) => this.switchTheme(false, ev), setDark: (ev) => this.switchTheme(true, ev),
-      modalOpen: !!st.modal, mTitle: 'Obtenir ' + chosen.label, products, versions, appName, verName: st.ver, fileName, fileHref: 'telechargements/' + (chosen.id === 'tools' ? 'NuboKit' : chosen.app === 'pr' ? 'NuboCloud_Premiere' : 'NuboCloud_AfterEffects') + '.zip',
-      openEffect: () => this.setState({ modal: 'effect', app: 'ae' }), openTools: () => this.setState({ modal: 'tools', app: 'ae' }), toolIcons: [{"name":"Nul parent","a":"M4.5 3.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM4.5 4.5l5 5M9.5 4.5l-5 5","b":"M14 11.75h6a1 1 0 0 1 1 1v1.2a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-1.2a1 1 0 0 1 1 -1zM14 16.8h6a1 1 0 0 1 1 1v1.2a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-1.2a1 1 0 0 1 1 -1z","c":"","d":"M7 10.5v7.9H13M7 13.35H13"},{"name":"Rebond","a":"M2.5 21.5h19","b":"M16.4 15.3a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z","c":"","d":"M3 4.5C4.6 4.5 5.4 19.5 7 19.5S9.2 11 11 11s2.4 8.5 4 8.5"},{"name":"Élastique","a":"M3 20C6.5 20 7.6 3.8 10.6 3.8S13.1 9.2 15.1 8c1.8-1.1 2.6-1.4 3.9-1.2","b":"M20.4 4.9L22.5 7L20.4 9.1L18.3 7Z","c":"","d":"M2.5 7h11.5"},{"name":"Boucle","a":"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.6 3.4v3.7h-3.7","b":"M12 9L15 12L12 15L9 12Z","c":"","d":""},{"name":"Couleurs","a":"M15.05 13.75h3.9a1.3 1.3 0 0 1 1.3 1.3v3.9a1.3 1.3 0 0 1 -1.3 1.3h-3.9a1.3 1.3 0 0 1 -1.3 -1.3v-3.9a1.3 1.3 0 0 1 1.3 -1.3z","b":"M4.6 3h4.8a1.6 1.6 0 0 1 1.6 1.6v4.8a1.6 1.6 0 0 1 -1.6 1.6h-4.8a1.6 1.6 0 0 1 -1.6 -1.6v-4.8a1.6 1.6 0 0 1 1.6 -1.6z","c":"M14.6 3h4.8a1.6 1.6 0 0 1 1.6 1.6v4.8a1.6 1.6 0 0 1 -1.6 1.6h-4.8a1.6 1.6 0 0 1 -1.6 -1.6v-4.8a1.6 1.6 0 0 1 1.6 -1.6zM4.6 13h4.8a1.6 1.6 0 0 1 1.6 1.6v4.8a1.6 1.6 0 0 1 -1.6 1.6h-4.8a1.6 1.6 0 0 1 -1.6 -1.6v-4.8a1.6 1.6 0 0 1 1.6 -1.6z","d":""},{"name":"Fusionner formes","a":"M8.5 5c4.5 0 4 7 8.5 7M8.5 19c4.5 0 4-7 8.5-7M8.5 12H17","b":"M18 9.5h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2.5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z","c":"","d":"M3 5h5.5M3 12h5.5M3 19h5.5"},{"name":"Découper texte","a":"M3 5.5h7M6.5 5.5v10M14 5.5h7M17.5 5.5v10","b":"M4.4 19h4.2a0.9 0.9 0 0 1 0.9 0.9v0a0.9 0.9 0 0 1 -0.9 0.9h-4.2a0.9 0.9 0 0 1 -0.9 -0.9v-0a0.9 0.9 0 0 1 0.9 -0.9zM15.4 19h4.2a0.9 0.9 0 0 1 0.9 0.9v0a0.9 0.9 0 0 1 -0.9 0.9h-4.2a0.9 0.9 0 0 1 -0.9 -0.9v-0a0.9 0.9 0 0 1 0.9 -0.9z","c":"","d":"M12 3v2.2M12 8v2.2M12 13v2.2M12 18v2.2"},{"name":"Trace position","a":"","b":"M17.4 5.2a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z","c":"M12.2 10.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM7.4 15.6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM3.2 19.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z","d":"M4.2 19.5C9 18 9 11 14 10.5S18 8 19 6.5"}], openLibrary: () => this.setState({ modal: 'library', app: 'ae' }),
-      legalOpen: !!this.state.legal, openLegal: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ legal: true }); }, closeLegal: () => this.setState({ legal: false }),
-      close: () => this.setState({ modal: null }), closeBg: () => this.setState({ modal: null }), stop: (ev) => ev.stopPropagation()
-    };
+    const h = innerHeight;
+    shots.forEach((el) => { const r = el.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) return; el.style.transform = `translate3d(0,${((r.top + r.height / 2 - h / 2) / h * -18).toFixed(1)}px,0) scale(1.04)`; });
   }
-}
-
-
-comp = new Component({ dark: true });
-render();
-if (comp.componentDidMount) comp.componentDidMount();
-
+  addEventListener('resize', () => { lastOn = undefined; frame(); });
+  frame();
+})();
 </script>
 </body>
 </html>
