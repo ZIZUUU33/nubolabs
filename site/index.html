@@ -29,14 +29,17 @@ a{color:inherit;text-decoration:none}
 .shot img{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 14px);object-fit:cover;object-position:left top;border-radius:10px 10px 0 0;will-change:transform}
 .win{width:14px;height:14px}
 
-/* nav: glass bar, active section pill, reading progress line */
-nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:760px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+/* nav: wide at the top, glass pill once you scroll, pill on the section you are in */
+nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:760px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:max-width .7s cubic-bezier(.2,.9,.25,1),padding .7s cubic-bezier(.2,.9,.25,1),background-color .5s,border-color .5s,top .7s cubic-bezier(.2,.9,.25,1),box-shadow .5s}
+/* at the very top: wide and see-through; after the first scroll it folds into a glass pill */
+nav.attop{max-width:1000px;padding:14px 4px;background-color:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;top:8px}
+nav:not(.attop){box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav.attop .pill{opacity:0!important}
 nav .brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:Unbounded,sans-serif;font-weight:700;font-size:13.5px}nav .brand span{color:var(--mute);font-weight:500}
 nav .links{position:relative;display:flex;gap:2px}
 nav .links a{position:relative;z-index:1;padding:6px 11px;border-radius:9px;font-size:13px;color:var(--mute);transition:color .3s}
 nav .links a.on{color:var(--ink)}
 nav .pill{position:absolute;top:0;height:100%;border-radius:9px;background:var(--chip);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.05),width .5s cubic-bezier(.2,.9,.3,1.05),opacity .3s}
-nav .prog{position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--ink);opacity:.55;transform-origin:left;transform:scaleX(0)}
 nav .theme{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;margin:0 2px}
 nav .btn{height:34px;padding:0 13px;font-size:13px;border-radius:10px}
 @media (max-width:720px){nav .links{display:none}}
@@ -101,14 +104,13 @@ body{overflow-x:hidden}
 </defs></svg>
 
 <div class="wrap">
-<nav id="nav">
+<nav id="nav" class="attop">
   <a class="brand" href="#top"><img src="assets/hub-logo.png" width="26" height="26" alt="" style="border-radius:7px">Nubo <span>Labs</span></a>
   <div class="links" id="links"><span class="pill" id="pill"></span>
     <a href="#hub">Hub</a><a href="#n4k">4K</a><a href="#tools">All tools</a><a href="install.html">Install</a><a href="#faq">FAQ</a>
   </div>
-  <button class="theme" id="theme" aria-label="Light or dark">◐</button>
+  <button class="theme" id="theme" aria-label="Light or dark"><svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   <a class="btn" href="#hub"><svg class="win"><use href="#win"/></svg>Download</a>
-  <span class="prog" id="prog"></span>
 </nav>
 
 <main id="top">
@@ -288,14 +290,14 @@ body{overflow-x:hidden}
   addEventListener('scroll', () => { if (mine) { mine = false; } else if (!raf) target = cur = se.scrollTop; frame(); }, { passive: true });
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'legalBtn') return; const id = a.getAttribute('href').slice(1), el = id === 'top' ? null : document.getElementById(id); if (id !== 'top' && !el) return; e.preventDefault(); go(el ? se.scrollTop + el.getBoundingClientRect().top - 90 : 0); });
 
-  // nav: reading progress + pill on the section you are in; screenshots drift a little
-  const prog = document.getElementById('prog'), pill = document.getElementById('pill'), glow = document.getElementById('glow');
+  // nav: folds when you scroll + pill on the section you are in; screenshots drift a little
+  const nav = document.getElementById('nav'), pill = document.getElementById('pill'), glow = document.getElementById('glow');
   const links = [...document.querySelectorAll('#links a[href^="#"]')], secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   const shots = [...document.querySelectorAll('.shot img')];
   let lastOn = null;
   function frame() {
     const y = se.scrollTop, m = max();
-    prog.style.transform = `scaleX(${m ? y / m : 0})`;
+    nav.classList.toggle('attop', y < 12);
     glow.style.transform = `translate3d(0,${-y * .15}px,0)`;
     let on = null; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .45) on = links[i]; });
     if (on !== lastOn) {
