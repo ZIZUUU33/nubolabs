@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nubo Labs · Plugins After Effects et Premiere Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nubo Labs : plugins pour After Effects et Premiere Pro. Nubo Motion, Nubo Cloud, Nubo Kit et Nubo 4K.">
+<meta property="og:title" content="Nubo Labs"><meta property="og:description" content="Plugins pour After Effects et Premiere Pro."><meta property="og:image" content="/assets/og.png">
+<meta name="theme-color" content="#0b0b0c"><link rel="icon" href="/assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0b0c}
+*{box-sizing:border-box}
+.pg-wrap{min-height:100vh;background:#0b0b0c;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(70% 50% at 50% -10%,rgba(91,151,245,.16),transparent 70%);background-size:3px 3px,100% 100%;color:#ececee;font:15px/1.55 Geist,system-ui,sans-serif;padding:36px 24px 90px}
+.in{max-width:1040px;margin:0 auto}
+a{color:inherit}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#9a9aa1;text-decoration:none;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+.back:hover{color:#fff}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 Unbounded,sans-serif;letter-spacing:-1.4px;margin:26px 0 10px}
+h1 span{color:#8a8a92;font-weight:500}
+.lead{color:#9a9aa1;max-width:620px;margin:0 0 26px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px;position:sticky;top:10px;z-index:5;padding:8px;border-radius:16px;background:rgba(18,18,20,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
+.tab{height:40px;padding:0 15px;border-radius:11px;border:1px solid transparent;background:transparent;color:#9a9aa1;font:600 13.5px Geist,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.tab:hover{color:#fff;background:rgba(255,255,255,.05)}.tab:active{transform:scale(.95)}
+.tab[aria-pressed="true"]{background:#f3f3f5;color:#0b0b0c}
+.tab i{width:8px;height:8px;border-radius:50%}
+.seg{margin-left:auto;display:flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.seg .tab{height:34px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding:26px;border-radius:22px;background:rgba(22,22,25,.82);border:1px solid rgba(255,255,255,.08);margin-bottom:14px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font:600 13px "Geist Mono",monospace;margin-bottom:14px}
+.step h3{margin:0 0 8px;font:700 21px/1.2 Unbounded,sans-serif;letter-spacing:-.4px}
+.step p{margin:0;color:#a3a3aa}
+.step p b{color:#ececee;font-weight:600}
+.note{margin-top:14px;display:flex;gap:10px;padding:11px 13px;border-radius:12px;background:rgba(255,197,61,.07);border:1px solid rgba(255,197,61,.22);font-size:13.5px;color:#e9d9a8}
+.note.ok{background:rgba(63,191,106,.07);border-color:rgba(63,191,106,.25);color:#bfe8cd}
+.ill{position:relative;height:230px;border-radius:16px;background:radial-gradient(90% 80% at 50% 120%,var(--acc),transparent 65%),#0e0e10;border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;overflow:hidden}
+.then{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}.then b{font:700 20px Unbounded,sans-serif}.then span{color:#8a8a92;font-size:13.5px}
+/* fake Windows / AE windows */
+.w{width:86%;max-width:400px;border-radius:10px;background:#1f1f23;border:1px solid #34343a;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;font-size:12.5px;position:relative}
+.wt{height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#28282d;color:#c9c9ce;font-size:11.5px}
+.wt i{width:9px;height:9px;border-radius:50%;background:#4a4a52}.wt span{margin-left:6px}
+.wt.dark{background:#0c0c0c}.wt.light{background:#f0f0f0;color:#111}
+.ex{padding:14px;display:flex;gap:12px;align-items:flex-start;min-height:120px}.ex.col{flex-direction:column;gap:4px}
+.file{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:6px;color:#e6e6ea;white-space:nowrap}
+.file.sel{background:rgba(91,151,245,.22);outline:1px solid rgba(91,151,245,.6)}
+.pulse{animation:pls 1.8s ease-in-out infinite}@keyframes pls{50%{background:rgba(91,151,245,.38)}}
+.zi{font:700 9px "Geist Mono",monospace;background:#e8b84a;color:#2a1d00;border-radius:4px;padding:5px 4px}
+.fi{width:22px;text-align:center}.fi.bt{color:#9ad1ff}
+.ctx{display:flex;flex-direction:column;padding:5px;border-radius:8px;background:#2b2b30;border:1px solid #3a3a40;box-shadow:0 10px 24px rgba(0,0,0,.5);min-width:130px}
+.ctx span{padding:6px 10px;border-radius:5px;color:#d6d6da}
+.hl{background:#3f7cf0!important;color:#fff!important}
+.ss{width:86%;max-width:380px;background:#1f6fd1;color:#fff;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.6);font-size:12px;border-radius:4px}
+.ss b{font-size:17px;font-weight:600;display:block;margin-bottom:8px}.ss p{margin:0 0 10px;opacity:.9}
+.hl2{font-weight:600;background:rgba(255,255,255,.2);padding:2px 4px;border-radius:3px}
+.ssb{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ssb span{border:1px solid rgba(255,255,255,.7);padding:6px 12px}
+.hl3{background:#fff!important;color:#1f6fd1!important;font-weight:600;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.con pre{margin:0;padding:12px 14px;background:#0c0c0c;color:#d6d6d6;font:11.5px/1.5 "Geist Mono",monospace;white-space:pre-wrap;min-height:140px}
+.cur{display:inline-block;width:7px;height:12px;background:#d6d6d6;vertical-align:-1px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.ae{background:#232326}.mb{display:flex;gap:2px;padding:4px 6px;background:#1a1a1c;border-bottom:1px solid #333}.mb span{padding:4px 8px;border-radius:4px;color:#bdbdc2;font-size:11.5px}.mb .on{background:#3f7cf0;color:#fff}
+.dd{position:absolute;left:96px;top:30px;display:flex;flex-direction:column;padding:4px;background:#2b2b2f;border:1px solid #3d3d42;border-radius:6px;min-width:170px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.dd span,.sub span{padding:5px 10px;border-radius:4px;color:#d6d6da;font-size:11.5px}
+.sub{position:absolute;left:236px;top:84px;display:flex;flex-direction:column;padding:4px;background:#2b2b2f;border:1px solid #3d3d42;border-radius:6px;min-width:150px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.ae.w{height:180px}
+.lay{display:grid;grid-template-columns:1fr 2fr 1.1fr;grid-template-rows:1fr 54px;gap:4px;padding:4px;height:180px}
+.pn{border-radius:5px;background:#2a2a2e;padding:6px 8px;font-size:10.5px;color:#9a9aa2}.pn b{font-weight:600}
+.pn.tl{grid-column:1/-1}.pn.acc{background:#1c2a20;outline:2px solid #3fbf6a;color:#bfe8cd;display:flex;flex-direction:column;gap:6px;animation:pls2 2s ease-in-out infinite}
+.pn.acc i{height:9px;border-radius:3px;background:rgba(63,191,106,.35)}@keyframes pls2{50%{outline-color:#8dffb5}}
+.wiz{background:#f7f7f7;color:#111}.wb{padding:16px}.wb b{font-size:13px}.pg{height:10px;border-radius:2px;background:#ddd;margin:12px 0 6px;overflow:hidden}.pg i{display:block;height:100%;width:65%;background:#3fbf6a;animation:grow 2.4s ease-in-out infinite}@keyframes grow{from{width:10%}to{width:95%}}
+.wb small{color:#666;font-size:11px}.wbtn{display:flex;justify-content:flex-end;gap:6px;margin-top:16px}.wbtn span{border:1px solid #bbb;padding:4px 10px;font-size:11.5px;background:#fff}.wbtn .hl3{background:#1f6fd1!important;color:#fff!important;border-color:#1f6fd1}
+.desk{width:86%;max-width:400px;height:180px;border-radius:10px;background:radial-gradient(80% 90% at 30% 20%,#2c4f8f,#0f1b33);position:relative;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:14px;display:flex;gap:14px}
+.dicon{display:flex;flex-direction:column;align-items:center;gap:5px;width:70px;padding:6px;border-radius:6px;background:rgba(255,255,255,.14);outline:1px solid rgba(255,255,255,.35);font-size:11px;color:#fff;height:fit-content}
+.dicon.ghost{background:none;outline:none;opacity:.7}.gi{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.2)}
+.task{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(20,20,24,.85);display:flex;justify-content:center;align-items:center;gap:8px}.task i{width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,.25)}.task .on{background:#3fbf6a}
+.shot{width:92%;height:196px;align-self:start;margin-top:17px;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}.shot img{display:block;width:135%}
+.mac{padding:40px;border-radius:22px;background:rgba(22,22,25,.82);border:1px solid rgba(255,255,255,.08);text-align:center;color:#a3a3aa}.mac b{display:block;font:700 22px Unbounded,sans-serif;color:#ececee;margin-bottom:8px}
+.help{margin-top:30px;padding:20px 22px;border-radius:18px;border:1px dashed rgba(255,255,255,.14);color:#a3a3aa;font-size:14px}
+@media (max-width:760px){.step{grid-template-columns:1fr;padding:18px}.seg{margin-left:0}.ill{height:210px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+<div class="pg-wrap"><div class="in">
+  <a class="back" href="index.html">← Retour au site</a>
+  <h1>Installer {{pName}}<br><span>en 2 minutes.</span></h1>
+  <p class="lead">{{lead}}</p>
+  <div class="bar">
+    <sc-for list="{{prods}}" as="p" hint-placeholder-count="5"><button class="tab" onClick="{{p.pick}}" aria-pressed="{{p.on}}"><i style="{{p.dot}}"></i>{{p.label}}</button></sc-for>
+    <div class="seg"><button class="tab" onClick="{{setWin}}" aria-pressed="{{winOn}}">Windows</button><button class="tab" onClick="{{setMac}}" aria-pressed="{{macOn}}">macOS</button></div>
+  </div>
+  <sc-if value="{{isMac}}" hint-placeholder-val="{{ false }}"><div class="mac"><b>macOS arrive bientôt.</b>Pour l’instant, {{pName}} marche sur Windows 10 et 11.</div></sc-if>
+  <sc-if value="{{isWin}}" hint-placeholder-val="{{ true }}">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+      <sc-if value="{{s.then}}" hint-placeholder-val="{{ false }}"><div class="then"><b>{{s.then}}</b><span>{{s.thenSub}}</span></div></sc-if>
+      <div class="step" style="{{s.delay}}">
+        <div><span class="num">{{s.n}}</span><h3>{{s.title}}</h3><p>{{s.text}}</p>
+          <sc-if value="{{s.note}}" hint-placeholder-val="{{ false }}"><div class="note"><span>⚠︎</span><span>{{s.note}}</span></div></sc-if>
+          <sc-if value="{{s.ok}}" hint-placeholder-val="{{ false }}"><div class="note ok"><span>✓</span><span>{{s.ok}}</span></div></sc-if>
+        </div>
+        <div class="ill" style="{{accVar}}"><sc-if value="{{s.is_zip}}" hint-placeholder-val="{{ false }}"><div class="w"><div class="wt"><i></i><i></i><i></i><span>Téléchargements</span></div><div class="ex"><div class="file sel"><span class="zi">ZIP</span><span>{{s.zip}}</span></div><div class="ctx"><span>Ouvrir</span><span class="hl">Extraire tout…</span><span>Copier</span><span>Renommer</span></div></div></div></sc-if><sc-if value="{{s.is_bat}}" hint-placeholder-val="{{ false }}"><div class="w"><div class="wt"><i></i><i></i><i></i><span>{{s.folder}}</span></div><div class="ex col"><div class="file"><span class="fi">📁</span><span>Panneau</span></div><div class="file sel pulse"><span class="fi bt">⚙</span><span>{{s.bat}}</span></div><div class="file"><span class="fi">📄</span><span>LISEZ-MOI.txt</span></div></div></div></sc-if><sc-if value="{{s.is_smart}}" hint-placeholder-val="{{ false }}"><div class="ss"><b>Windows a protégé votre ordinateur</b><p>Microsoft Defender SmartScreen a empêché le démarrage d’une application non reconnue.</p><u class="hl2">Informations complémentaires</u><div class="ssb"><span class="hl3">Exécuter quand même</span><span>Ne pas exécuter</span></div></div></sc-if><sc-if value="{{s.is_console}}" hint-placeholder-val="{{ false }}"><div class="w con"><div class="wt dark"><span>C:\Windows\system32\cmd.exe</span></div><pre> Installation de {{s.pName}}...
+ Installé. Tes réglages sont gardés.
+
+ Ouvre {{s.app}} puis :
+ Fenêtre &gt; Extensions (héritées) &gt; {{s.pName}}
+
+ Appuyez sur une touche pour continuer...<i class="cur"></i></pre></div></sc-if><sc-if value="{{s.is_menu}}" hint-placeholder-val="{{ false }}"><div class="w ae"><div class="mb"><span>Fichier</span><span>Édition</span><span>Composition</span><span>Calque</span><span class="on">Fenêtre</span><span>Aide</span></div><div class="dd"><span>Espace de travail ›</span><span>Effets et paramètres</span><span class="hl">Extensions (héritées) ›</span><span>Timeline</span><span>Outils</span></div><div class="sub"><span>Adobe Color Themes</span><span class="hl">{{s.pName}}</span></div></div></sc-if><sc-if value="{{s.is_dock}}" hint-placeholder-val="{{ false }}"><div class="w ae lay"><div class="pn"><b>Projet</b></div><div class="pn big"><b>Composition</b></div><div class="pn acc"><b>{{s.pName}}</b><i></i><i></i><i></i></div><div class="pn tl"><b>Timeline</b></div></div></sc-if><sc-if value="{{s.is_setup}}" hint-placeholder-val="{{ false }}"><div class="w"><div class="wt"><i></i><i></i><i></i><span>Téléchargements</span></div><div class="ex"><div class="file sel pulse"><span class="fi bt">⬇</span><span>Nubo4K-Setup_v1.2.0.exe</span></div><div class="file"><span class="fi">📄</span><span>autres fichiers…</span></div></div></div></sc-if><sc-if value="{{s.is_wizard}}" hint-placeholder-val="{{ false }}"><div class="w wiz"><div class="wt light"><span>Installation de Nubo 4K</span></div><div class="wb"><b>Installation en cours…</b><div class="pg"><i></i></div><small>Extraction : outils\ffmpeg.exe</small><div class="wbtn"><span>Précédent</span><span class="hl3">Suivant</span><span>Annuler</span></div></div></div></sc-if><sc-if value="{{s.is_desk}}" hint-placeholder-val="{{ false }}"><div class="desk"><div class="dicon"><svg viewBox="0 0 128 128" width="44" height="44" aria-hidden="true" style="display:block"><rect width="128" height="128" rx="30" fill="#0e0e10"/><rect x=".5" y=".5" width="127" height="127" rx="29.5" fill="none" stroke="#2a2a30"/><path fill="#f3f3f5" d="M38 84a20 20 0 0 1-2.5-39.8A26 26 0 0 1 87 40a22 22 0 0 1 3 44z"/><path fill="#0e0e10" d="M60.535000000000004 55.5V72.0H56.025000000000006V57.502H57.411L48.831 66.984L48.809000000000005 65.554H63.175V68.92H45.487V65.708L54.771 55.5ZM65.441 72.0V55.5H69.973V68.37L68.763 67.424L78.113 55.5H82.931L69.555 72.0ZM73.31700000000001 64.124 76.661 61.352000000000004 83.15100000000001 72.0H77.981Z"/><path d="M64 90v16M56 99l8 8 8-8" stroke="#3fbf6a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nubo 4K</span></div><div class="dicon ghost"><span class="gi"></span><span>Corbeille</span></div><div class="task"><i></i><i></i><i class="on"></i><i></i></div></div></sc-if><sc-if value="{{s.is_app}}" hint-placeholder-val="{{ false }}"><div class="shot"><img src="assets/shot-4k.png" alt="Nubo 4K"></div></sc-if></div>
+      </div>
+    </sc-for>
+  </sc-if>
+  <div class="help">Un souci ? Écris-moi en message sur Instagram <b>@bryvnn.vfx</b> avec une capture d’écran : je réponds vite.</div>
+</div></div>
+</template>
+<script>
+
+// Mini moteur de rendu (remplace celui de la maquette) : {{valeurs}}, <sc-for>, <sc-if>, onClick.
+class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setState(patch, cb) { this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch); render(); if (cb) cb(); } }
+const TPL = document.getElementById('tpl').content, ROOT = document.getElementById('root'), H = new Map(); let hid = 0, comp;
+const get = (expr, sc) => { expr = expr.trim(); if (expr === 'true') return true; if (expr === 'false') return false; return expr.split('.').reduce((o, k) => (o == null ? undefined : o[k]), sc); };
+const interp = (s, sc) => { const m = s.match(/^\{\{([^}]+)\}\}$/); if (m) return get(m[1], sc); return s.replace(/\{\{([^}]+)\}\}/g, (_, e) => { const v = get(e, sc); return v == null ? '' : String(v); }); };
+function build(node, sc, out) {
+  for (const n of node.childNodes) {
+    if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.data.includes('{{') ? String(interp(n.data, sc) ?? '') : n.data)); continue; }
+    if (n.nodeType !== 1) continue;
+    const tag = n.localName;
+    if (tag === 'sc-for') { const list = get(n.getAttribute('list').replace(/[{}]/g, ''), sc) || [], as = n.getAttribute('as'); list.forEach((it) => build(n, Object.assign(Object.create(sc), { [as]: it }), out)); continue; }
+    if (tag === 'sc-if') { if (get(n.getAttribute('value').replace(/[{}]/g, ''), sc)) build(n, sc, out); continue; }
+    const el = n.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(n.namespaceURI, n.tagName) : document.createElement(n.tagName);
+    for (const a of n.attributes) {
+      if (a.name.startsWith('hint-')) continue;
+      if (/^on[a-z]+$/i.test(a.name)) { const fn = interp(a.value, sc); if (typeof fn === 'function') { const id = 'h' + (++hid); H.set(id, fn); el.setAttribute('data-on-' + a.name.slice(2).toLowerCase(), id); } continue; }
+      const v = a.value.includes('{{') ? interp(a.value, sc) : a.value;
+      if (v === false || v == null) continue;
+      el.setAttribute(a.name, v === true ? '' : String(v));
+    }
+    build(n.localName === 'template' ? n.content : n, sc, el);
+    out.appendChild(el);
+  }
+}
+// met à jour la page sans tout recréer (garde les animations déjà jouées)
+function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+  if (a.nodeType !== 1) return;
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  for (const at of b.attributes) {
+    let v = at.value;
+    if (at.name === 'class' && a.classList.contains('in') && !b.classList.contains('in')) v += ' in';
+    if (at.name === 'style' && a.closest && a.closest('.bgfx') && a.parentNode && a.parentNode.classList && a.parentNode.classList.contains('bgfx')) continue;
+    if (a.getAttribute(at.name) !== v) a.setAttribute(at.name, v);
+  }
+  const ac = [...a.childNodes], bc = [...b.childNodes];
+  bc.forEach((c, i) => { if (ac[i]) morph(ac[i], c); else a.appendChild(c); });
+  for (let i = bc.length; i < ac.length; i++) ac[i].remove();
+}
+function render() {
+  H.clear(); hid = 0;
+  const frag = document.createElement('div'); frag.id = 'root'; build(TPL, comp.renderVals(), frag);
+  if (!ROOT.firstChild) { while (frag.firstChild) ROOT.appendChild(frag.firstChild); return; }
+  morph(ROOT, frag);
+}
+['click', 'input', 'change'].forEach((t) => document.addEventListener(t, (ev) => {
+  let el = ev.target;
+  while (el && el !== document) { const id = el.getAttribute && el.getAttribute('data-on-' + t); if (id && H.has(id)) { H.get(id)(ev); if (ev.cancelBubble) break; } el = el.parentNode; }
+}));
+
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { p: 'cloudae', os: 'win' }; }
+  renderVals() {
+    const st = this.state;
+    const P = {
+      cloudae: { label: 'Cloud · AE', name: 'Nubo Cloud', app: 'After Effects', zip: 'NuboCloud_AfterEffects_v1.7.1.zip', bat: 'Installer-NuboCloud-AfterEffects.bat', col: '#5b97f5' },
+      cloudpr: { label: 'Cloud · Premiere', name: 'Nubo Cloud', app: 'Premiere Pro', zip: 'NuboCloud_Premiere_v1.7.1.zip', bat: 'Installer-NuboCloud-Premiere.bat', col: '#5b97f5' },
+      kit: { label: 'Kit', name: 'Nubo Kit', app: 'After Effects', zip: 'NuboKit_v1.1.2.zip', bat: 'Installer-NuboKit.bat', col: '#ffc53d' },
+      k4: { label: 'Nubo 4K', name: 'Nubo 4K', app: 'Windows', col: '#3fbf6a' }
+    };
+    const c = P[st.p];
+    const S = (o) => Object.assign({ is_zip: false, is_bat: false, is_smart: false, is_console: false, is_menu: false, is_dock: false, is_setup: false, is_wizard: false, is_desk: false, is_app: false, note: '', ok: '', then: '', thenSub: '', pName: c.name, app: c.app, zip: c.zip, bat: c.bat, folder: (c.zip || '').replace('.zip', '') }, o);
+    const steps = st.p === 'k4' ? [
+      S({ title: 'Télécharge et lance l’installateur', text: 'Télécharge Nubo4K-Setup.exe, puis double-clique dessus.', is_setup: true }),
+      S({ title: 'Si Windows t’arrête', text: 'Un écran bleu peut s’afficher : clique sur « Informations complémentaires », puis sur « Exécuter quand même ».', is_smart: true, note: 'C’est normal : Nubo 4K n’est pas encore signé chez Microsoft.' }),
+      S({ title: 'Suivant, puis Installer', text: 'Tout est inclus : pas besoin d’internet pour l’installation, ni de droits administrateur.', is_wizard: true, ok: 'Une mise à jour ? Installe la nouvelle version par-dessus : ton historique est gardé.' }),
+      S({ title: 'Ouvre Nubo 4K', text: 'Une icône « Nubo 4K » est sur ton Bureau et dans le menu Démarrer.', is_desk: true }),
+      S({ title: 'Colle un lien', text: 'Copie un lien YouTube, X, TikTok… puis « Coller le lien » ou Ctrl+V. Choisis Vidéo ou Audio, la qualité et le dossier.', is_app: true, then: 'Ensuite, dans Nubo 4K', thenSub: 'Ça prend 10 secondes.' })
+    ] : [
+      S({ title: 'Télécharge et extrais', text: 'Télécharge ' + c.zip + '. Clic droit dessus › « Extraire tout… », puis « Extraire ».', is_zip: true, note: 'Ne lance rien depuis le zip sans l’avoir extrait.' }),
+      S({ title: 'Ferme ' + c.app + ', puis double-clique l’installateur', text: 'Dans le dossier extrait, double-clique ' + c.bat + '.', is_bat: true }),
+      S({ title: 'Si Windows t’arrête', text: 'Un écran bleu peut s’afficher : « Informations complémentaires », puis « Exécuter quand même ».', is_smart: true, note: 'C’est normal pour un panneau qui n’est pas encore signé chez Microsoft.' }),
+      S({ title: 'Appuie sur une touche', text: 'Une fenêtre noire dit « Installé ». Appuie sur une touche pour la fermer.', is_console: true, ok: 'Une mise à jour ? Même chose : tes réglages et tes favoris sont gardés.' }),
+      S({ title: 'Ouvre le panneau', text: 'Fenêtre › Extensions (héritées) › ' + c.name + '.', is_menu: true, then: 'Ensuite, dans ' + c.app, thenSub: 'Une seule fois.' }),
+      S({ title: 'Ancre-le et garde-le', text: 'Glisse l’onglet du panneau à côté de ta timeline. Puis Fenêtre › Espace de travail › Enregistrer les modifications.', is_dock: true })
+    ];
+    steps.forEach((s, i) => { s.n = String(i + 1); s.delay = 'animation-delay: ' + (i * 60) + 'ms'; });
+    const prods = Object.keys(P).map((k) => ({ label: P[k].label, on: String(k === st.p), dot: 'background: ' + P[k].col, pick: () => this.setState({ p: k }) }));
+    const hex = c.col, rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
+    return {
+      pName: c.name, prods, steps,
+      lead: st.p === 'k4' ? 'Un vrai logiciel Windows : tu l’installes une fois, il se met à jour tout seul.' : 'Un panneau pour ' + c.app + ' 2022 → 27. Ferme ' + c.app + ', lance l’installateur, rouvre : c’est prêt.',
+      accVar: '--acc: rgba(' + rgb + ', .32)',
+      isWin: st.os === 'win', isMac: st.os === 'mac', winOn: String(st.os === 'win'), macOn: String(st.os === 'mac'),
+      setWin: () => this.setState({ os: 'win' }), setMac: () => this.setState({ os: 'mac' })
+    };
+  }
+}
+
+
+comp = new Component({ dark: true });
+render();
+if (comp.componentDidMount) comp.componentDidMount();
+
+</script>
+</body>
+</html>
