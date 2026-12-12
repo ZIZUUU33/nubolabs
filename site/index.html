@@ -31,7 +31,7 @@ img{display:block;max-width:100%;height:auto}
 .lead{font-size:21px;line-height:1.45;color:var(--mute);margin:18px auto 0;max-width:640px;letter-spacing:-.015em;font-weight:500}
 .lead b{color:#f5f5f7;font-weight:600}
 .center{text-align:center}
-.sec{padding-top:150px}
+.sec{padding-top:110px}
 .h2{font-size:clamp(40px,6vw,64px)}
 .new{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);font:600 12px Inter,sans-serif;letter-spacing:.03em;margin-bottom:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;background:#f5f5f7;color:#1d1d1f;font:600 16px Inter,sans-serif;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.9,.25,1.2);white-space:nowrap}
@@ -178,6 +178,10 @@ body.lock{overflow:hidden}
 .b4k .lead{font-size:18px;max-width:330px;margin:12px 0 0}
 .b4k .px{position:absolute;left:40px;bottom:34px}
 .b4k .peek{position:absolute;right:-70px;bottom:-50px;width:340px;border-radius:12px;box-shadow:0 0 0 .5px rgba(255,255,255,.15),0 30px 60px rgba(0,0,0,.6)}
+.bcl{grid-column:span 4;padding:40px;background:linear-gradient(160deg,#1d1d1f,#0d0d0e)}
+.bcl h3{font-size:36px;margin-top:22px}
+.bcl .lead{font-size:18px;max-width:330px;margin:12px 0 0}
+.bcl .peek{position:absolute;right:-90px;bottom:-40px;width:420px;border-radius:10px;box-shadow:0 0 0 .5px rgba(255,255,255,.15),0 30px 60px rgba(0,0,0,.6)}
 .bhub{grid-column:span 2;padding:40px;background:#f5f5f7;color:#1d1d1f}
 .bhub h3{font-size:30px;margin-top:22px}
 .bhub p{font-size:17px;line-height:1.45;color:#6e6e73;margin:12px 0 0;font-weight:500}
@@ -231,10 +235,11 @@ footer .end{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}footer .end spa
   .cg{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:820px){
-  .sec{padding-top:110px}
+  .sec{padding-top:84px}
   .lead{font-size:18px}
   .bento{grid-template-columns:1fr;grid-auto-rows:auto}
-  .b4k,.bhub,.bvis{grid-column:auto;grid-row:auto;min-height:300px}
+  .b4k,.bhub,.bvis,.bcl{grid-column:auto;grid-row:auto;min-height:300px}
+  .bcl{padding-bottom:230px}.bcl .peek{width:330px}
   .b4k{padding-bottom:230px}.b4k .peek{width:300px}.b4k .px{position:static;margin-top:18px}
   .bhub{padding-bottom:80px}
   .bvis{grid-template-columns:1fr;padding:32px}
@@ -330,33 +335,17 @@ footer .end{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}footer .end spa
 </div>
 
 <section class="sec" id="apps">
-  <div class="wrap center"><h2 class="disp grad h2 rv">And three apps.</h2><p class="lead rv">For creators: download, watch, stay up to date.</p></div>
+  <div class="wrap center"><h2 class="disp grad h2 rv">More from Nubo.</h2><p class="lead rv">Install everything in one click. Watch your films. Find every asset in your editor.</p></div>
   <div class="wrap"><div class="bento">
-    <a class="card lift b4k rv" href="#n4k"><img class="ico" src="/assets/v2/n4k-icon.webp" alt="" width="60" height="60"><h3 class="disp">Nubo 4K <span class="tag">NEW</span></h3><p class="lead">Paste a link. Get it in real 4K. Voice and music split by AI, on your PC.</p><div class="kick px">€9.99 · yours for life</div><img class="peek" src="/assets/v2/n4k-shot.webp" alt="" loading="lazy"></a>
+    
     <a class="card lift bhub rv" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar"><img class="ico" src="/assets/v2/hub.webp" alt="" width="60" height="60"><h3 class="disp">Nubo Hub</h3><p>Installs every app in one click. Keeps them all up to date.</p><div class="go">Start here ›</div></a>
+    <a class="card lift bcl rv" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar" id="plugin"><img class="ico" src="/assets/v2/cloud-icon.webp" alt="" width="60" height="60"><h3 class="disp">Nubo Cloud <span class="tag">PLUGIN</span></h3><p class="lead">Every sound, video, image and preset, inside After Effects and Premiere. Coloured by type, one drag away.</p><img class="peek" src="/assets/v2/cloud-shot.webp" alt="Nubo Cloud inside After Effects" loading="lazy"></a>
     <div class="card lift bvis rv"><div><img class="ico" src="/assets/v2/visioo-icon.webp" alt="" width="60" height="60"><h3 class="disp">Visioo</h3><p class="lead">Your films deserve better than a folder. Posters, resume, next episode, skip intro.</p></div>
       <div class="vshots"><img src="/assets/v2/vis1.webp" alt="Visioo home" width="1600" height="840" loading="lazy"><img src="/assets/v2/vis2.webp" alt="Visioo films" width="1600" height="840" loading="lazy"><img src="/assets/v2/vis3.webp" alt="Visioo series page" width="1600" height="840" loading="lazy"></div></div>
   </div></div>
 </section>
 
-<section class="sec" id="plugin">
-  <div class="wrap center"><div class="kick rv">For After Effects &amp; Premiere Pro</div><h2 class="disp grad h2 rv" style="margin-top:12px">And one plugin.</h2><p class="lead rv">Made by a motion designer, for editors.</p></div>
-  <div class="wrap"><div class="split">
-    <div class="win rv"><div class="bar"><i></i>After Effects · Nubo Cloud<i></i><span>– ▢ ✕</span></div><img src="/assets/v2/cloud-shot.webp" alt="Nubo Cloud inside After Effects" width="1600" height="839" loading="lazy"></div>
-    <div class="txt rv"><img class="ico" src="/assets/v2/cloud-icon.webp" alt="" width="60" height="60" style="margin-bottom:18px"><div class="kick">Nubo Cloud · plugin</div><h3 class="disp grad">Everything you own.<br>One panel away.</h3><p class="lead">Sounds, videos, images and presets, <b>coloured by type</b>, dragged straight into your timeline.</p><a class="ghost" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar" style="margin-top:14px"><u>Get it in Nubo Hub</u> ›</a></div>
-  </div></div>
-</section>
 
-<section class="sec">
-  <div class="wrap center"><h2 class="disp grad h2 rv">Tired of subscriptions?<br>So were we.</h2></div>
-  <div class="wrap"><div class="card cmp rv"><table>
-    <tr><th>What you need</th><th>Usually</th><th>With Nubo</th></tr>
-    <tr><td>A 4K video downloader</td><td>A yearly licence</td><td>€9.99 once</td></tr>
-    <tr><td>An asset library in your editor</td><td>A monthly subscription</td><td>Free</td></tr>
-    <tr><td>A streaming app for your own films</td><td>A server or a subscription</td><td>Free</td></tr>
-    <tr><td>Updates</td><td>Pay again</td><td>Free, forever</td></tr>
-  </table></div></div>
-</section>
 
 <section class="sec">
   <div class="wrap center"><svg width="56" height="64" viewBox="0 0 56 64" style="margin-bottom:18px" aria-hidden="true"><rect x="4" y="26" width="48" height="36" rx="10" fill="#f5f5f7"/><path d="M15 27v-8a13 13 0 0 1 26 0v8" fill="none" stroke="#f5f5f7" stroke-width="6"/></svg>
@@ -392,11 +381,6 @@ footer .end{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}footer .end spa
   </div>
 </div></section>
 
-<section class="sec center"><div class="wrap">
-  <img src="/assets/v2/hub.webp" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:22px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.2)">
-  <h2 class="disp grad rv" style="font-size:clamp(48px,7vw,80px);margin-top:30px">80 tools.<br>One cloud.</h2>
-  <div style="margin-top:36px"><a class="btn" href="https://github.com/ZIZUUU33/nubolabs/raw/main/telechargements/NuboHub.rar">Download for Windows</a></div>
-</div></section>
 
 <footer><div class="wrap">
   <div class="cols">
