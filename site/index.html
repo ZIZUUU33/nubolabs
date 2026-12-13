@@ -218,6 +218,10 @@ body.lock{overflow:hidden}
 .cmp th{font:600 14px Inter,sans-serif;color:#86868b}.cmp th:last-child{color:#f5f5f7}
 .cmp td:nth-child(2){color:var(--mute)}.cmp td:last-child{font-weight:600}
 
+#shackle{transform-box:view-box;transform-origin:15px 27px}
+#lockbody{transform-box:fill-box;transform-origin:50% 50%}
+#lock.snap #lockbody{animation:snap .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes snap{0%{transform:scale(1)}40%{transform:scale(1.07,.94)}100%{transform:scale(1)}}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .four .card{padding:24px}.four h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}.four p{margin:0;color:var(--mute);line-height:1.5;font-weight:500}
 .quote{font-size:clamp(28px,4vw,44px);line-height:1.2;max-width:900px;margin:0 auto}
@@ -360,7 +364,7 @@ footer .end{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}footer .end spa
 
 
 <section class="sec">
-  <div class="wrap center"><svg width="56" height="64" viewBox="0 0 56 64" style="margin-bottom:18px" aria-hidden="true"><rect x="4" y="26" width="48" height="36" rx="10" fill="#f5f5f7"/><path d="M15 27v-8a13 13 0 0 1 26 0v8" fill="none" stroke="#f5f5f7" stroke-width="6"/></svg>
+  <div class="wrap center"><svg id="lock" width="56" height="78" viewBox="0 -14 56 78" style="margin-bottom:18px;overflow:visible" aria-hidden="true"><path id="shackle" d="M15 27v-8a13 13 0 0 1 26 0v8" fill="none" stroke="#f5f5f7" stroke-width="6" stroke-linecap="round"/><rect id="lockbody" x="4" y="26" width="48" height="36" rx="10" fill="#f5f5f7"/></svg>
   <h2 class="disp grad h2 rv">Privacy. That’s Nubo.</h2><p class="lead rv">Your files never leave your PC.</p></div>
   <div class="wrap"><div class="four">
     <div class="card lift rv"><h3>On your PC.</h3><p>AI and processing run on your machine. Nothing is uploaded.</p></div>
@@ -457,6 +461,24 @@ window.nuboScroll = (window.Lenis && !matchMedia('(prefers-reduced-motion: reduc
       shelf.addEventListener('mousemove', (e) => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const r = shin.getBoundingClientRect(); focus((e.clientX - r.left) / sc, (e.clientY - r.top) / sc); }); });
       shelf.addEventListener('mouseleave', () => focus(540, 182));
     }
+  })();
+
+  // ---------- the lock closes as you scroll down to it
+  (() => {
+    const lock = $('#lock'), sh = $('#shackle'); if (!lock) return;
+    let shut = false, raf = 0;
+    const upd = () => {
+      raf = 0;
+      const r = lock.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.45)));
+      const e = 1 - Math.pow(1 - p, 3), o = 1 - e;
+      sh.style.transform = `translateY(${(-13 * o).toFixed(2)}px) rotate(${(-32 * o).toFixed(2)}deg)`;
+      if (p >= 1 && !shut) { shut = true; lock.classList.remove('snap'); void lock.offsetWidth; lock.classList.add('snap'); }
+      if (p < 0.9) shut = false;
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    upd();
   })();
   // ---------- Nubo Island demo (draws only when something changes; sleeps when off screen or hidden)
   const stage = $('#stage'), scene = $('#scene'), notch = $('#notch'), nin = $('#nin');
